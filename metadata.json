@@ -1,0 +1,6 @@
+{
+  "name": "GOO CONVERT FILE",
+  "description": "Global browser-native file conversion platform featuring 2,000 audited converter tools across 50 languages with LTR and RTL support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

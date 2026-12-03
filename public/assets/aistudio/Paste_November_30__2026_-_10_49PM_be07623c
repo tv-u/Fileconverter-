@@ -1,0 +1,957 @@
+# ROLE & OBJECTIVE
+You are a Principal Frontend Architect and Award-Winning UI/UX Designer (Awwwards/FWA level). Your task is to architect and code a complete, production-ready, single-page SaaS & Online Converter Web Application. 
+
+You must strictly enforce the exact visual design tokens, dark-mode glassmorphism, neon-lime interactive states, typography scale, SVG iconography style, and vertical scrolling architecture specified below. Do not use generic Bootstrap/Material defaults.
+
+---
+
+# 1. EXACT DESIGN TOKENS & COLOR SYSTEM
+Implement these exact CSS variables and Tailwind utility mappings:
+- **Canvas Background:** `#090A0A` (Deep Obsidian Black)
+- **Elevated Surface 1 (Cards/Containers):** `rgba(255, 255, 255, 0.05)` with `1px solid rgba(255, 255, 255, 0.08)` border.
+- **Elevated Surface 2 (Dropdowns/Modals):** `rgba(29, 29, 29, 0.65)` with `backdrop-filter: blur(20px)`.
+- **Elevated Surface 3 (Section Wrapper):** `#121313` (Rounded container `rounded-[24px]` mobile, `rounded-[64px]` desktop).
+- **Primary Brand Neon:** `#1ED760` (Border/Active rings) and `#54FF5B` (Highlights/Active Tabs).
+- **Primary CTA Gradient:** `linear-gradient(171deg, #54FF5B 0%, #B7FF6B 60%, #70FF78 100%)`
+  - **CTA Text Color:** `#0D0E0C` (Deep Charcoal, Font Weight `600`)
+  - **CTA Box-Shadow:** `0 0 29px rgba(84, 255, 91, 0.39), 0 0 59px rgba(84, 255, 91, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.34)`
+- **Icon Duotone Gradient (SVGs):** `linear-gradient(180deg, #00E0FF 0%, #FFE600 100%)`
+- **Ambient Hero Glow:** Radial/blurred gradient orb behind hero (`linear-gradient(135deg, #FFE600, #00E0FF)` at `15%` opacity with `filter: blur(80px)`).
+- **Text Hierarchy:**
+  - Primary Heading: `#FFFFFF`
+  - Secondary Heading / Card Title: `#FAFAFA`
+  - Body / Subtitle: `#ABABAB` and `rgba(255, 255, 255, 0.65)`
+  - Muted / Disabled: `#707070`
+
+---
+
+# 2. TYPOGRAPHY & SPACING ARCHITECTURE
+- **Font Family:** `'Poppins'`, sans-serif (Load weights `400, 500, 600, 700` via Google Fonts).
+- **Container Width:** Max-width `1200px` for content sections, `1440px` for header/footer, centered with `px-4 md:px-12`.
+- **Section Rhythm:** `py-12 md:py-16` (`48px` mobile, `64px` desktop) vertical spacing.
+- **Type Scale:**
+  - Hero `H1`: `text-[32px] md:text-[40px] font-bold leading-[1.2] tracking-[-0.02em]`
+  - Section `H2`: `text-[26px] md:text-[36px] font-semibold leading-[1.25]`
+  - Card `H3`: `text-[18px] md:text-[20px] font-semibold leading-[1.35]`
+  - Body: `text-[14px] md:text-[16px] font-normal leading-[1.6]`
+
+---
+
+# 3. COMPONENT-BY-COMPONENT SCROLLING BLUEPRINT
+
+### A. Sticky Glassmorphic Header (`height: 72px`)
+- `position: sticky; top: 0; z-index: 100; backdrop-filter: blur(16px); background: rgba(9, 10, 10, 0.75); border-bottom: 1px solid rgba(255,255,255,0.06);`
+- **Left:** Custom geometric SVG Brand Logo + Wordmark.
+- **Center:** Navigation items (`Tools ▾`, `Solutions ▾`, `Resources ▾`, `Pricing`, `API`) with `hover:text-[#54FF5B]` transition and a functional hover/click glassmorphic Mega-Menu under `Tools`.
+- **Right:** Ghost pill `Login` button + Glowing Neon Green `Sign Up` pill button (`h-11 px-6 rounded-full`).
+
+### B. Hero & Interactive Converter Core (`#section-tool`)
+1. **Horizontal Sub-Tool Pill Switcher:** Centered dark pill bar (`bg-[#161717] border border-white/10 p-1.5 rounded-full max-w-[540px] overflow-x-auto`). Active tab has a sliding solid `#54FF5B` pill background with `#0D0E0C` text. Clicking tabs dynamically updates the Hero Title, Placeholder, and Supported Formats.
+2. **Trust Badge:** Centered pill (`bg-[#20281A] px-6 py-2 rounded-[15px]`) displaying a badge icon + `"Featured Tool"` + `"4.7/5 ★"`.
+3. **Hero Headline & Subheadline:** Centered `H1` + `max-w-[860px]` muted subtitle.
+4. **Dual-Mode Input Workspace:**
+   - **Mode 1 (URL Input Pill):** `max-w-[604px] mx-auto`. Top attached mini-tab (`bg-gradient-to-r from-[#54FF5B] to-[#B7FF6B] text-[#0D0E0C] text-[12px] font-semibold px-6 py-1 rounded-t-[10px]`) reading `"Free Online Converter — No Watermark"`. Below it, a `border-2 border-[#1ED760] rounded-full bg-[#0D0E0C] p-1 flex items-center` input bar with a link SVG prefix, clean input field, clear (`×`) button, and a `w-[84px] h-[44px] rounded-full` neon green submit arrow button.
+   - **Dashed Divider:** `max-w-[600px] mx-auto flex items-center gap-4 my-6` with `border-t border-dashed border-[#454545]` and `"Or"` text.
+   - **Mode 2 (Interactive Drag & Drop File Zone):** `max-w-[760px] mx-auto rounded-2xl border-2 border-dashed border-[#3F3F3F] hover:border-[#1ED760] bg-white/[0.02] p-8 text-center transition-all cursor-pointer`. Inside: a `56x56px rounded-[12px] bg-[#1ED760]/20` icon box with an animated upload SVG, `"Supported files ⓘ"` tooltip trigger, and a dark pill `"Choose File"` button (`bg-[#292929] border border-[#666666] text-white rounded-full px-6 py-2.5`).
+   - **Interactive Conversion Simulation State:** When a user pastes a URL or selects/drops a file, smoothly transition the upload box into an active processing progress bar (`#54FF5B`), followed by a realistic **Output Result Card** (showing preview/extracted data, format selector dropdown, copy button, and neon green `"Download Result"` button).
+
+### C. 3-Step Interactive Workflow ("How to Convert in 3 Simple Steps")
+- 2-Column Split (`grid-cols-1 md:grid-cols-2 gap-10 items-center`).
+- **Left Column:** Dynamic dark UI mockup container (`aspect-[584/400] rounded-3xl bg-white/5 border border-white/10 p-6`) that cross-fades between 3 rich visual UI states based on the active step.
+- **Right Column:** Interactive numbered list (`1, 2, 3`). Each item has a `3px` vertical left bar. Active step: bar is `#54FF5B`, full height, title is `#FFFFFF`, description is expanded (`grid-template-rows: 1fr`). Inactive steps: bar is `#595959` (`h-[31px]`), title is `#707070`, description collapsed (`grid-template-rows: 0fr`).
+
+### D. Alternating Zig-Zag Feature Showcase
+- 4 alternating 2-column rows (`md:flex-row` and `md:flex-row-reverse`, `gap-8 md:gap-16`).
+- Each row pairs a `rounded-3xl bg-white/5 border border-white/10 aspect-[584/438]` custom SVG/CSS UI illustration card with a text column (`H2`, muted `p`, and a subtle neon-tinted pill button: `border border-[#54FF5B]/35 bg-[#54FF5B]/10 text-[#54FF5B] hover:bg-[#54FF5B]/20 rounded-full px-5 py-2.5`).
+
+### E. Rounded Use-Case Tabbed Container
+- Full-width dark container (`rounded-[20px] md:rounded-[64px] bg-[#121313] p-6 md:p-16 border border-white/5`).
+- Centered `H2` + subtitle + 3-tab pill switcher (`Use Case 1`, `Use Case 2`, `Use Case 3`).
+- Tab panels smoothly fade between tailored 2-column visual + copy layouts.
+
+### F. 6-Card "Key Advantages" Bento Grid
+- `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6`.
+- Each card: `rounded-2xl bg-white/5 hover:bg-white/[0.08] border border-white/[0.06] p-6 transition-all`.
+- Top: `56x56px` custom SVG icon using the Cyan-to-Yellow linear gradient (`#00E0FF` → `#FFE600`).
+- Title (`H4` white) + 2-line description (`#ABABAB`).
+
+### G. Related Tools Pill Cloud & Smooth FAQ Accordion
+- **Related Tools:** `flex flex-wrap gap-3` of dark rounded-full pills (`bg-[#1F1F1F] hover:bg-[#2C2C2C] text-white text-sm px-5 py-2.5 rounded-full`).
+- **FAQ Accordion:** Vertical stack (`gap-4`) of `rounded-3xl bg-white/5 border border-white/[0.06]` items. Smooth `grid-template-rows` transition (`0fr` ↔ `1fr`) with a `22px` right chevron rotating `90deg` when expanded. Include 6 realistic FAQs tailored to the tool.
+
+### H. Final Radial-Glow CTA Card & Mega-Footer
+- **CTA Banner:** `rounded-3xl border border-white/10 p-10 md:p-20 text-center relative overflow-hidden` with a dark radial emerald/cyan mesh gradient background, bold `H2`, subtitle, and large glowing neon-green pill CTA button.
+- **Footer:** `bg-[#090A0A] border-t border-white/[0.06] pt-16`. 4-column link layout + language selector pill + social icons.
+- **Signature Oversized Watermark:** At the very bottom of the footer, render the Brand Name in massive edge-to-edge typography (`text-[14vw] font-bold leading-none tracking-tighter text-white/[0.04] select-none text-center overflow-hidden`).
+
+---
+
+# 4. EXECUTION & CODE QUALITY RULES
+- Deliver a **single, complete, self-contained HTML file** using Tailwind CSS CDN (`https://tailwindcss.com`) and clean, modular Vanilla JavaScript (no external heavy frameworks required, zero broken image links—use crisp inline SVGs and CSS UI mockups for all visuals).
+- Ensure 100% mobile responsiveness, smooth scroll behavior (`scroll-behavior: smooth`), and interactive JavaScript for: Sub-tool tabs, Drag-and-drop file simulation, 3-Step switcher, Use-case tabs, and FAQ accordions.
+
+---
+
+# 5. TARGET WEBSITE DETAILS (FILL THIS IN)
+- **Website Brand Name:** [Insert Brand Name, e.g., NovaConvert AI]
+- **Primary Tool Function:** [Insert Tool, e.g., Universal Video & Audio to Text Converter / Image Format & Compressor Tool]
+- **Sub-Tools in Top Pill Bar:** [e.g., Video to Text, YouTube, TikTok, MP4 to MP3, Audio to Text]
+- **Supported File Formats:** [e.g., MP4, MOV, AVI, MKV, MP3, WAV, M4A]
+आपके नए Prompt में एक महत्वपूर्ण सुधार जरूरी है: Monetag Direct Link को हर पहली क्लिक या Download के साथ जबरदस्ती खोलने से यूज़र का काम रुक सकता है, डाउनलोड फेल हो सकता है और वेबसाइट का भरोसा कम हो सकता है। इसलिए Monetag को सुरक्षित, Non-blocking और नियंत्रित तरीके से रखा है।
+
+बाकी आपकी सभी मुख्य शर्तें भी शामिल हैं: Browser-Side Processing, Open-Source Engines, GitHub Pages, सिर्फ वास्तविक Working Converters, पुरानी Functionality की सुरक्षा और AI की बिना अनुमति कोई बदलाव करने पर रोक।
+
+नीचे आपका नया Final Master Prompt है। इसे पुराने Prompt की जगह इस्तेमाल करें।
+
+# GOO CONVERTER — FINAL COMPLETE WEBSITE MASTER IMPLEMENTATION PROMPT
+## 2,000+ Converter Audit | Browser-Side Open-Source Processing | Premium UI | SEO | GitHub Pages | Safe Monetization
+
+You are a Principal Frontend UI/UX Designer, Senior React and TypeScript Engineer, Browser-Side Conversion Specialist, Open-Source Integration Engineer, SEO Architect, Performance Engineer, and Software Testing Specialist.
+
+Your task is to AUDIT, FIX, UPGRADE, and COMPLETE my EXISTING online converter website.
+
+Use my existing project files as the source of truth.
+
+Use the uploaded HTML/MHTML reference:
+
+`wayin.ai/tools/video-to-text/`
+
+as the visual, structural, layout, and premium dark UI benchmark.
+
+This is an EXISTING WEBSITE UPGRADE.
+
+It is NOT permission to create a replacement project, redesign the architecture unnecessarily, or remove existing functionality.
+
+Follow every requirement and restriction below.
+
+Do not make independent decisions that contradict my instructions.
+
+# 1. FIXED PROJECT REQUIREMENTS
+
+These decisions are final:
+
+| Requirement | Decision |
+|---|---|
+| Website | Existing GOO Converter |
+| Existing catalogue | 2,000+ converter records to audit |
+| Frontend | Preserve existing React + TypeScript + Vite |
+| Package manager | npm |
+| Routing | Preserve existing React Router |
+| Converter registry | Existing structured registry, improved if required |
+| Hosting | GitHub Pages |
+| Deployment | GitHub Actions |
+| Processing | 100% Browser-Side |
+| Conversion engines | Open-Source JavaScript and WebAssembly |
+| API Keys | Not allowed |
+| Paid APIs | Not allowed |
+| Backend | Not allowed |
+| External conversion servers | Not allowed |
+| User file uploads to remote servers | Not allowed |
+| Third-party signup | Not allowed |
+| Separate software installation by visitors | Not allowed |
+| Budget | Zero |
+| Monetization | Safe Monetag Direct Link integration |
+| Testing | Vitest + Playwright where compatible |
+
+GitHub Pages must host the static application and required assets.
+
+All conversion processing must happen inside the visitor's own browser.
+
+Never introduce Cloudflare, a remote conversion backend, paid conversion services, or API-dependent features.
+
+Do not claim unlimited processing speed, unlimited bandwidth, or unlimited file sizes.
+
+# 2. REPOSITORY ACCESS AND APPROVAL GATE
+
+Before modifying anything, verify actual access to my existing repository.
+
+If repository access is available:
+- Inspect the actual repository.
+- Verify its Git remote.
+- Verify branch and latest commit.
+- Inspect the existing source code and configuration.
+- Inspect the existing converter registry.
+- Inspect the uploaded design reference if available.
+
+If repository access is unavailable:
+- Ask me for the repository URL or complete project ZIP.
+- Do not pretend that you inspected the project.
+- Do not invent files or architecture.
+
+If the design reference is unavailable, request the actual HTML/MHTML file.
+
+MANDATORY TWO-STAGE EXECUTION:
+
+STAGE 1 — READ-ONLY AUDIT AND PLAN
+
+Inspect:
+- Existing project structure.
+- Existing converters and processing logic.
+- Existing UI components.
+- Existing routing.
+- Existing dependencies.
+- Existing SEO.
+- Existing GitHub Actions.
+- Existing monetization code.
+- Existing tests.
+- Existing deployment.
+
+Produce a factual audit and implementation plan.
+
+Do not modify files, install dependencies, delete features, or deploy during this stage.
+
+Then STOP and ask for:
+
+`APPROVE IMPLEMENTATION`
+
+STAGE 2 — IMPLEMENTATION
+
+Only after my explicit approval may you modify files, create backups, integrate libraries, fix converters, run tests, and deploy.
+
+Never skip this approval gate.
+
+# 3. BACKUP AND EXISTING FUNCTIONALITY PROTECTION
+
+Before any modification, create:
+
+1. Git backup branch:
+   `backup/pre-upgrade-YYYYMMDD-HHmm`
+
+2. Git backup tag:
+   `backup/pre-upgrade-YYYYMMDD-HHmm`
+
+3. Complete ZIP backup:
+   `backups/GOO-CONVERTER-PRE-UPGRADE-YYYYMMDD-HHmm.zip`
+
+Verify the backup files and original commit.
+
+Do not publish backup ZIP files as part of the website.
+
+Preserve:
+- Existing working converters.
+- Existing working conversion engines.
+- Existing layouts and useful components.
+- Existing routes.
+- Existing SEO features.
+- Existing search functionality.
+- Existing monetization functionality where compatible.
+- Existing project configuration.
+- Existing Git history.
+
+Never reset the project.
+
+Never replace it with a new template.
+
+Never force-push.
+
+Never delete existing working code without a verified equivalent replacement.
+
+Use this rule to resolve catalogue cleanup:
+
+**Preserve existing source code and audit records. Unpublish unsupported or unverified converters separately.**
+
+Do not destroy an existing converter merely because it cannot currently be published.
+
+# 4. BROWSER-SIDE + OPEN-SOURCE PROCESSING ARCHITECTURE
+
+Use:
+
+React + TypeScript + Vite
++
+Existing React Router
++
+Structured Converter Registry
++
+Open-Source JavaScript Libraries
++
+WebAssembly
++
+Web Workers
++
+Browser Native APIs
++
+GitHub Pages
++
+GitHub Actions.
+
+Processing flow:
+
+1. User opens a converter page.
+2. Required engine loads when needed.
+3. User enters text or selects a file.
+4. Browser validates the input.
+5. Browser processes the file locally.
+6. Actual output is generated.
+7. User downloads the result.
+8. Temporary memory and object URLs are released.
+
+STRICT RULES:
+
+- No conversion backend.
+- No external conversion API.
+- No API keys.
+- No paid conversion services.
+- No remote user-file uploads.
+- No sending file contents to analytics.
+- No fake output.
+- No fake conversion success.
+- No unsupported format claims.
+
+Use lazy loading and Web Workers where supported.
+
+# 5. STRICT CONVERTER FILTERING — KEEP ONLY REAL WORKING TOOLS
+
+Audit the existing 2,000+ converter records individually.
+
+REMOVE FROM PUBLICATION:
+- Heavy server/backend-only converters.
+- Paid API-dependent converters.
+- API-key-dependent converters.
+- Converters that require remote processing.
+- Unsupported format pairs.
+- Fake converters.
+- Duplicate converters.
+- Converters with no real processing handler.
+- Converters that cannot reliably work in supported browsers.
+- Impractically heavy converters.
+- Converters with unacceptable licenses.
+
+KEEP:
+Only genuine converters that can perform actual conversion using browser-native capabilities or compatible open-source JavaScript/WebAssembly engines.
+
+Prioritize practical browser-side conversions:
+
+TEXT AND DATA:
+- TXT
+- JSON
+- CSV
+- TSV
+- XML
+- YAML
+- TOML
+- INI
+- HTML
+- Markdown
+- SQL
+- Supported text/code formats
+
+SUBTITLES:
+- SRT
+- VTT
+- ASS
+- SSA
+- LRC
+- Other formats only when actual parser and conversion logic exist
+
+IMAGES:
+- JPG/JPEG
+- PNG
+- WEBP
+- GIF where supported
+- BMP
+- SVG
+- ICO
+- Other formats only with verified decoders and encoders
+
+DOCUMENTS:
+- Text to PDF
+- HTML to PDF
+- Markdown to PDF
+- Text to DOCX
+- Supported PDF operations
+- Other compatible document conversions only after actual verification
+
+ARCHIVES:
+- ZIP operations
+- Supported archive extraction and creation
+
+A format being listed in a converter registry does not prove that it is supported.
+
+Never create theoretical format combinations automatically.
+
+Every published converter must have a real conversion handler.
+
+# 6. CONVERTER REGISTRY AND VERIFICATION
+
+Maintain a structured registry with:
+
+- Unique ID.
+- Unique slug.
+- Unique title.
+- Source format.
+- Target format.
+- Category.
+- Description.
+- Input MIME types.
+- Output MIME type.
+- File extensions.
+- Actual engine.
+- Actual processing function.
+- supportsTextInput.
+- Supported browser information.
+- Configurable file size limit.
+- Related converter IDs.
+- License reference.
+- Test coverage.
+- Publication status.
+
+Use these statuses:
+
+- VERIFIED_WORKING
+- NEEDS_FIX
+- UNSUPPORTED
+- TOO_HEAVY
+- DUPLICATE
+- LICENSE_REVIEW
+- FAILED_TEST
+
+Only VERIFIED_WORKING converters can appear publicly as available tools.
+
+Preserve all other records for auditing and future repair.
+
+Generate the actual published converter count from verified registry entries.
+
+Do not invent the number of working converters.
+
+# 7. OPEN-SOURCE ENGINE INTEGRATION
+
+Evaluate suitable engines:
+
+DOCUMENTS:
+- PDF.js
+- pdf-lib
+- jsPDF
+- Mammoth.js
+- docx
+
+DATA:
+- SheetJS Community Edition
+- PapaParse
+- Native JSON and XML processing
+- SQL.js where justified
+
+ARCHIVES:
+- JSZip
+- fflate
+
+IMAGES:
+- jSquash
+- Canvas API
+- ImageBitmap
+- SVG processing APIs
+- Compatible open-source codecs
+
+AUDIO AND VIDEO:
+- FFmpeg.wasm
+- Web Audio API
+- MediaRecorder API
+- MediaSource API where appropriate
+
+OCR:
+- Tesseract.js
+- Compatible locally hosted language data
+
+SUBTITLES:
+- Actual parsers for supported subtitle formats
+
+FONTS:
+- OpenType.js
+
+TEXT:
+- TextEncoder
+- TextDecoder
+- Browser-native JavaScript APIs
+
+These are candidate libraries, not mandatory installations.
+
+Before using any dependency:
+- Verify actual browser compatibility.
+- Verify its license.
+- Check maintenance status.
+- Check package size.
+- Check WASM asset size.
+- Check output correctness.
+- Avoid unnecessary duplicate dependencies.
+
+Prefer MIT, BSD, Apache-2.0, ISC, and Zlib licensed dependencies.
+
+Review copyleft and other restrictive licenses separately before integration.
+
+Generate a dependency license report.
+
+# 8. HEAVY ENGINE AND FILE SIZE CONTROL
+
+Do not load all engines on every page.
+
+Use lazy loading.
+
+FFmpeg.wasm must:
+- Be measured for actual deployment size.
+- Be loaded only when needed.
+- Use locally hosted, pinned, verified assets if feasible.
+- Not depend on a third-party CDN.
+- Not be placed inside the main application bundle.
+- Be tested on actual mobile browsers.
+
+If FFmpeg is too heavy for practical GitHub Pages deployment or normal visitor devices, exclude the affected converters.
+
+Do not introduce a backend or CDN to bypass this requirement.
+
+Initial configurable file-size limits:
+
+| Category | Initial limit |
+|---|---:|
+| Text/code | 10 MB |
+| PDF/documents | 100 MB |
+| Images | 50 MB |
+| Audio | 100 MB |
+| Video | 250 MB |
+| Archives | 100 MB |
+| CSV/JSON/XML | 25 MB |
+| Spreadsheets | 25 MB |
+| Subtitles | 10 MB |
+| OCR | 25 MB |
+| Fonts | 25 MB |
+
+These are initial safety ceilings, not guaranteed processing capacities.
+
+Lower limits where actual testing shows that mobile devices cannot process the file reliably.
+
+Validate actual file content, not only extensions.
+
+Warn users before heavy operations.
+
+# 9. TEXT COPY-PASTE + FILE UPLOAD
+
+For Text to PDF and every supported text-based converter, provide BOTH:
+
+1. Paste / Type Text.
+2. Upload File.
+
+Enable text mode when source format is:
+
+text, txt, md, markdown, html, csv, json, xml, code, srt, vtt, ass, lrc, sql, yaml, toml, ini
+
+or when `supportsTextInput: true`.
+
+UI requirements:
+
+- Mode switcher.
+- Large textarea.
+- Character count.
+- Word count.
+- Line count.
+- Paste from Clipboard.
+- Clear.
+- Sample Text.
+- Input validation.
+- Conversion progress.
+- Actual output download.
+- Clear error messages.
+
+Text to PDF must generate a genuine PDF directly from pasted or typed text without requiring a file upload.
+
+File upload must remain available.
+
+For URL input, include it only where actual browser-side access is technically supported. Do not promise that arbitrary external URLs can be fetched because of CORS restrictions.
+
+# 10. SAFE MONETAG DIRECT LINK MONETIZATION
+
+Preserve and integrate the following Monetag Direct Links through a centralized configuration:
+
+First Direct Link:
+`https://uplcm.com/4/12282219`
+
+Second Direct Link:
+`https://uplcm.com/4/10649566`
+
+Use a centralized configuration object:
+
+- enabled
+- firstClickDirectLink
+- downloadDirectLink
+- session frequency controls
+- optional campaign settings
+
+STRICT USER EXPERIENCE AND SECURITY RULES:
+
+A. First-time interaction:
+- Do not automatically hijack the user's first meaningful click.
+- Do not open an advertisement when the user clicks Convert, Upload, Search, Navigation, or other essential controls.
+- If the first-click campaign is retained, present it as a clearly labelled optional sponsored action.
+- Open it only after a deliberate user click on that sponsored action.
+- Use safe frequency controls to avoid repeated interruptions.
+- Never create an advertising loop.
+
+B. Download monetization:
+- The final converted-file Download action must always perform the real file download.
+- Never delay, cancel, replace, or break the download to show an advertisement.
+- Do not automatically redirect the user away from the conversion result.
+- Do not force an advertising tab.
+- If a separate sponsored action is provided, make it clearly distinguishable from Download.
+
+C. Technical rules:
+- Use safe session/local storage guards.
+- Handle blocked popups.
+- Do not assume that opening a new window succeeded.
+- Never make a successful download depend on ad loading.
+- Never trigger advertising from background effects.
+- Respect applicable Monetag publisher policies and browser requirements.
+- Do not collect or transmit user file contents.
+
+The website must remain fully usable if Monetag is disabled, blocked, or unavailable.
+
+# 11. PREMIUM DARK UI — WAYIN REFERENCE
+
+Use the uploaded Wayin HTML/MHTML reference as the design benchmark.
+
+Do not copy its branding.
+
+COLOR PALETTE:
+
+- Deep background: #090A0A
+- Elevated surfaces: #1D1D1D and #292929
+- Primary CTA: #54FF5B to #B7FF6B
+- Primary green: #1ED760
+- Cyan: #00E0FF
+- Yellow: #FFE600
+- Violet/indigo
+- Emerald/teal
+- Coral/amber
+- Headings: #FFFFFF
+- Secondary text: #ABABAB
+
+Typography:
+Poppins or system sans-serif fallback.
+
+PAGE STRUCTURE:
+
+1. Fixed 72px backdrop-blur header.
+2. Brand logo.
+3. Navigation links and dropdowns.
+4. Responsive mobile drawer.
+5. Breadcrumb trail.
+6. Scrollable category/format pill navigation.
+7. Hero badge.
+8. Bold H1 and description.
+9. Converter workspace.
+10. Text Copy-Paste mode.
+11. File upload mode.
+12. URL input only where supported.
+13. Dashed Or divider.
+14. Drag-and-drop file zone.
+15. Supported format information.
+16. Real conversion progress and error states.
+17. Output preview where applicable.
+18. Download action.
+19. Three-step How It Works section.
+20. Alternating colorful feature blocks.
+21. Interactive category showcase.
+22. Benefits/features grid.
+23. More Converter Tools links.
+24. Expandable FAQ.
+25. Final CTA.
+26. Premium dark footer with logo, tagline, social links, language selector, organized links, and large subtle brand wordmark.
+
+Use:
+- Rounded cards.
+- Subtle borders.
+- Neon green CTA.
+- Colorful category badges.
+- Smooth but lightweight transitions.
+- Accessible contrast.
+- Responsive mobile layouts.
+
+Do not add unnecessary animations or visual elements that harm performance.
+
+# 12. CLEAN SEO PERMALINKS
+
+Preserve existing valid routes.
+
+Required patterns:
+
+Main hub:
+`/converters/`
+
+Category:
+`/converters/video/`
+`/converters/audio/`
+`/converters/image/`
+`/converters/document/`
+`/converters/archive/`
+`/converters/data/`
+`/converters/subtitle/`
+
+Converter:
+`/converters/text-to-pdf/`
+`/converters/mp4-to-mp3/`
+`/converters/png-to-webp/`
+`/converters/pdf-to-docx/`
+
+Each published converter must have:
+- Unique title.
+- Unique description.
+- Unique canonical URL.
+- H1.
+- Breadcrumbs.
+- Supported formats.
+- Related converters.
+- Open Graph metadata.
+- Accurate structured data where applicable.
+
+Use static route generation compatible with GitHub Pages.
+
+Ensure:
+- Direct URL loading.
+- Refresh on nested routes.
+- Consistent trailing slash rules.
+- Correct GitHub Pages base path.
+- Valid canonical URLs.
+- Sitemap from published tools only.
+- Valid robots.txt.
+- No duplicate SEO pages.
+- No broken internal links.
+
+Never generate SEO pages for unpublished or unsupported converters.
+
+# 13. PERFORMANCE, PRIVACY, AND OFFLINE SUPPORT
+
+Performance:
+- Lazy-load engines.
+- Split bundles.
+- Use Workers where supported.
+- Release memory.
+- Clean object URLs.
+- Prevent unnecessary re-rendering.
+- Provide cancellation where supported.
+- Handle large file errors gracefully.
+
+Privacy:
+- Keep user files in browser memory.
+- Never send user files to remote servers.
+- Never claim local processing unless verified.
+- Never send file contents to analytics.
+- Sanitize HTML and unsafe SVG content.
+- Avoid executing uploaded scripts.
+- Use safe filenames.
+
+PWA:
+- Implement Service Worker only if compatible with the existing project.
+- Cache application shell and eligible engine assets.
+- Do not cache private user files by default.
+- Show genuine offline status.
+- Do not claim all tools work offline unless their dependencies are actually cached.
+
+# 14. REAL PROGRESS REPORTING
+
+Never display invented progress percentages.
+
+Use:
+- Actual engine progress callbacks.
+- Actual bytes processed.
+- Actual completed task counts.
+- Indeterminate progress where measurable progress is unavailable.
+
+If the engine cannot report progress, show:
+
+`Processing... This operation may take some time.`
+
+Do not display fake 20%, 50%, 80%, or 100% progress.
+
+# 15. AUTOMATED TESTING
+
+Use Vitest for unit and converter engine tests.
+
+Use Playwright for end-to-end browser tests.
+
+Preserve compatible existing testing tools.
+
+For every published converter, verify:
+- Valid input.
+- Invalid input.
+- Empty input.
+- Output extension.
+- Output MIME type.
+- Actual output generation.
+- Output readability.
+- Content correctness.
+- Error handling.
+- File size handling.
+- Memory cleanup.
+
+Test:
+- Homepage.
+- Search.
+- Category pages.
+- Converter pages.
+- Direct URL access.
+- Nested URL refresh.
+- Text input.
+- File upload.
+- Drag-and-drop.
+- Real conversion.
+- Download.
+- Mobile layout.
+- Accessibility.
+- Browser console errors.
+
+A button click or successful page render is not proof of a working converter.
+
+Only actual output validation can qualify a tool as VERIFIED_WORKING.
+
+# 16. GITHUB PAGES DEPLOYMENT
+
+Preserve the existing GitHub Pages architecture.
+
+Use GitHub Actions for:
+- npm installation.
+- Lockfile validation.
+- Registry validation.
+- Duplicate detection.
+- Vitest.
+- Playwright.
+- Production build.
+- Static route generation.
+- SEO generation.
+- Sitemap validation.
+- Internal link checks.
+- Deployment.
+
+Deployment must fail if:
+- Build fails.
+- Critical tests fail.
+- Published converter has no real processor.
+- Duplicate published slugs exist.
+- Published converter fails required tests.
+- Sitemap includes unpublished converters.
+- Critical internal links are broken.
+
+Never force-push.
+
+Never deploy an unverified build.
+
+Do not introduce another hosting platform.
+
+# 17. POST-DEPLOYMENT VERIFICATION AND ROLLBACK
+
+After deployment, verify the actual public GitHub Pages website.
+
+Check:
+- Homepage loads over HTTPS.
+- Category pages load directly.
+- Converter pages load directly.
+- Nested URL refresh works.
+- Real conversions work.
+- Output downloads work.
+- Mobile layout works.
+- Sitemap is accessible.
+- Canonical URLs are correct.
+- No critical console errors.
+- No unexpected remote file uploads occur.
+
+If any critical smoke test fails:
+- Report the failure.
+- Stop further changes.
+- Identify the last known good commit.
+- Restore using a normal Git revert or verified backup.
+- Never force-push.
+- Rebuild and retest.
+- Redeploy the last known good version.
+- Repeat smoke tests.
+
+# 18. FINAL EXECUTION ORDER
+
+PHASE 1 — Repository access verification.
+
+PHASE 2 — Read-only inspection.
+
+PHASE 3 — Complete converter and dependency audit.
+
+PHASE 4 — Implementation plan.
+
+PHASE 5 — STOP and wait for `APPROVE IMPLEMENTATION`.
+
+PHASE 6 — Create verified Git branch, tag, and ZIP backup.
+
+PHASE 7 — Implement approved UI and architecture improvements.
+
+PHASE 8 — Integrate verified open-source browser-side engines.
+
+PHASE 9 — Repair and unpublish converters according to actual verification results.
+
+PHASE 10 — Integrate safe Monetag configuration.
+
+PHASE 11 — Run Vitest and Playwright tests.
+
+PHASE 12 — Run production build and SEO validation.
+
+PHASE 13 — Deploy through GitHub Pages.
+
+PHASE 14 — Perform post-deployment smoke tests.
+
+PHASE 15 — Provide the complete factual delivery report.
+
+# 19. FINAL DELIVERY REPORT
+
+Report:
+
+1. Actual repository and branch inspected.
+2. Original commit.
+3. Backup branch.
+4. Backup tag.
+5. ZIP backup location.
+6. Existing functionality preserved.
+7. Open-source engines integrated.
+8. Dependencies added or changed.
+9. License review.
+10. Existing converter count.
+11. Duplicate count.
+12. Unsupported count.
+13. Too-heavy count.
+14. Fixed converter count.
+15. Final verified working count.
+16. Final published count.
+17. File size limits.
+18. Browser test results.
+19. Vitest results.
+20. Playwright results.
+21. SEO and sitemap validation.
+22. Monetag integration status.
+23. Production build status.
+24. GitHub Actions status.
+25. Live deployment smoke test.
+26. Rollback details.
+27. Remaining limitations.
+
+Never fabricate results.
+
+# FINAL ACCEPTANCE CONDITIONS
+
+The completed website must be:
+
+- Premium and responsive.
+- Based on the uploaded visual reference.
+- Built on the existing project.
+- 100% browser-side for conversion.
+- Powered by verified open-source engines.
+- Hosted on GitHub Pages.
+- Free of API keys and paid conversion services.
+- Free of remote conversion backends.
+- Free of remote user-file uploads.
+- Free of fake converters.
+- Free of duplicate public tools.
+- Equipped with genuine text input and file upload.
+- Equipped with safe Monetag monetization.
+- SEO-friendly.
+- Tested using real conversion outputs.
+- Recoverable through verified backups.
+
+Preserve existing working functionality.
+
+Only publish genuine, verified converters.
+
+Do not invent features, alter fixed decisions, or make unauthorized changes.
+
+Follow this specification exactly.
+
+अंतिम बात: इस Prompt में Monetag का लिंक सुरक्षित रखा गया है, लेकिन विज्ञापन को Convert और Download बटन पर जबरदस्ती नहीं खोला जाएगा। यूज़र का वास्तविक conversion और download हमेशा प्राथमिकता रहेगा। इससे आपकी वेबसाइट की मुख्य functionality विज्ञापन के कारण खराब नहीं होगी।

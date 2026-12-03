@@ -1,0 +1,24 @@
+{
+  "format_aliases": {
+    "jpeg": "jpg",
+    "htm": "html",
+    "markdown": "md",
+    "tif": "tiff",
+    "yml": "yaml",
+    "webvtt": "vtt",
+    "gzip": "gz",
+    "word": "docx",
+    "excel": "xlsx",
+    "powerpoint": "pptx"
+  },
+  "slug_redirects": {
+    "pdf-to-word": "pdf-to-docx",
+    "word-to-pdf": "docx-to-pdf",
+    "pdf-to-excel": "pdf-to-xlsx",
+    "excel-to-pdf": "xlsx-to-pdf",
+    "pdf-to-powerpoint": "pdf-to-pptx",
+    "powerpoint-to-pdf": "pptx-to-pdf",
+    "jpeg-to-png": "jpg-to-png",
+    "png-to-jpeg": "png-to-jpg"
+  }
+}

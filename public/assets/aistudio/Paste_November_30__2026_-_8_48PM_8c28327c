@@ -1,0 +1,905 @@
+### 2,000 Converter Tools — Complete Production-Ready Website Roadmap
+
+आपकी वेबसाइट का लक्ष्य होगा: एक ही वेबसाइट पर 2,000 अलग-अलग Converter Tools, 2,000 SEO-friendly URLs और 50 भाषाओं में पूरा इंटरफ़ेस।
+
+इसमें सिर्फ 2,000 नाम या खाली पेज नहीं होंगे। हर टूल का अपना वास्तविक काम, सही आउटपुट, टेस्टिंग और डाउनलोड सिस्टम होगा। साथ में आपका 50-भाषाओं वाला i18n सिस्टम भी इसी मुख्य आर्किटेक्चर का हिस्सा रहेगा।
+
+एक ज़रूरी बात: 2,000 टूल की वेबसाइट बनाना और 2,000 टूल को वास्तव में काम करने योग्य बनाना अलग-अलग काम हैं। इसलिए हर टूल को जाँच पास करने के बाद ही Active और Search Engine के लिए Indexable किया जाएगा।
+
+### 1\. वेबसाइट का अंतिम लक्ष्य
+
+### 2,000
+
+Converter Tools
+
+अलग-अलग टूल और उनके अपने URL
+
+### 50
+
+Languages
+
+LTR और RTL सहित
+
+### 100%
+
+Verified Workflow
+
+टेस्ट पास होने पर ही टूल प्रकाशित
+
+### 24/7
+
+Automated Platform
+
+जहाँ तकनीकी रूप से संभव हो, स्वचालित प्रोसेसिंग और निगरानी
+
+मुख्य सिद्धांत: No dummy tools • No fake progress • No duplicate pages • No broken translations • No misleading downloads.
+
+### 2\. पूरी वेबसाइट का URL और पेज स्ट्रक्चर
+
+हर टूल का अपना स्थायी URL होगा। उदाहरण:
+
+| पेज                | URL                    |
+| ------------------ | ---------------------- |
+| Homepage           | /                      |
+| सभी टूल            | /tools/                |
+| Categories         | /categories/           |
+| Document Tools     | /category/document/    |
+| Image Tools        | /category/image/       |
+| Audio Tools        | /category/audio/       |
+| Video Tools        | /category/video/       |
+| PDF to Word        | /tools/pdf-to-word/    |
+| Word to PDF        | /tools/word-to-pdf/    |
+| MP4 to MP3         | /tools/mp4-to-mp3/     |
+| MP3 to Text        | /tools/mp3-to-text/    |
+| भाषा के अनुसार पेज | /hi/tools/pdf-to-word/ |
+
+भाषा URL का अंतिम नियम एक बार तय होगा। ऊपर दिया गया `/hi/` उदाहरण है; इसे हर पेज पर एक समान लागू किया जाएगा।
+
+प्रस्तावित मुख्य Categories
+
+* PDF और Documents
+
+* Images और Graphics
+
+* Audio और Music
+
+* Video और Media
+
+* Subtitles और Captions
+
+* Speech और Text
+
+* Archives और Compression
+
+* eBooks और Publishing
+
+* Data और Spreadsheet
+
+* Code और Developer Tools
+
+* Fonts और Typography
+
+* CAD और 3D Files
+
+* अन्य विशेष File Converters
+
+वास्तविक Categories आपकी 2,000 टूल की सूची के आधार पर तय होंगी। बिना सूची जाँचे कोई काल्पनिक Category Count नहीं बनाया जाएगा।
+
+### 3\. Homepage का पूरा डिज़ाइन
+
+![File Converter Web by Ronas IT | UI/UX Team on Dribbble](https://images.openai.com/static-rsc-4/znQQutHXjPtGK2rhO_yZa9kYFokkb_EoWGEal9m-FHzqJ4aeanGd15Tn5zkK7LzwYYaTFHpZSQ2XYgBMaEgjg8n3NSMWZee7XfEDa10BWw83N1z7pAWecNvZS-st6EJ_98XC8fYEvdK7hQLFHDQZsrsG4gnrs_exeB94aqAcLdRJUCWd7FJPu9MdOUGg3DmS?purpose=fullsize)
+
+![File Converter designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/kChy3DXPA-ZM-uNN5rau1tTxKMIrH9M4F_u-IESEmaDqx3xF5xxo6cDw7DlPKm5tmaAkWs00E6uIIEugCtErgUclCvh2I652nxv0lK6GqCnwkB5ILmG6HHKcSUvAUcPEs5rl1NyYXdNWiv4JWPzZB3WseehVwWr06CBeLZEy7-Kb6Ccd4oOcT21ztffjA9sO?purpose=fullsize)
+
+![File Converter designs, themes, templates and downloadable graphic elements on Dribbble](https://images.openai.com/static-rsc-4/1VGQkoGpwxj-Tky3Z4zZPJJgp5P4Amg5gv1fVh9HS7XrRRbXvNgUjwRM1zrKgaGYxOqApnAcBpQfq6pGcImXI33eb95sW9pydNZaHXU8f2R-HoLv3x0anaxVDgcGFwAOuVnTa0yh3Myz98cOME6GsqnLLq14N0LH61FqHu15NurZ10uZ1rElUYhVlUT9un8R?purpose=fullsize)
+
+Homepage पर ये सेक्शन होंगे:
+
+* Premium Header और Logo
+
+* 50 Languages का Searchable Language Switcher
+
+* बड़ा Global Tool Search
+
+* Drag & Drop File Upload
+
+* Popular Converters
+
+* सभी Converter Categories
+
+* Most Used Tools
+
+* Recently Added Tools
+
+* Featured Tools
+
+* How It Works
+
+* Privacy और File Security
+
+* FAQ
+
+* Footer और सभी आवश्यक Legal Pages
+
+मोबाइल पर भी Search, Upload और Convert बटन आसानी से इस्तेमाल हो सकेंगे।
+
+### 4\. हर एक Converter का अपना पेज
+
+![File Converter Web by Ronas IT | UI/UX Team on Dribbble](https://images.openai.com/static-rsc-4/znQQutHXjPtGK2rhO_yZa9kYFokkb_EoWGEal9m-FHzqJ4aeanGd15Tn5zkK7LzwYYaTFHpZSQ2XYgBMaEgjg8n3NSMWZee7XfEDa10BWw83N1z7pAWecNvZS-st6EJ_98XC8fYEvdK7hQLFHDQZsrsG4gnrs_exeB94aqAcLdRJUCWd7FJPu9MdOUGg3DmS?purpose=fullsize)
+
+हर टूल के पेज में:
+
+* Breadcrumb और Tool Title
+
+* आसान भाषा में विवरण
+
+* File Upload और Drag & Drop
+
+* Supported Input Formats
+
+* Supported Output Format
+
+* File Size Limit
+
+* Conversion Settings
+
+* Convert Button
+
+* वास्तविक Processing Status
+
+* Output Preview (जहाँ संभव हो)
+
+* Download Button
+
+* Convert Another File
+
+* Step-by-step Guide
+
+* Format Information
+
+* FAQ
+
+* Related Converters
+
+उदाहरण: PDF to Word पेज पर केवल PDF to Word का सही कन्वर्ज़न इंटरफ़ेस होगा। वहाँ MP4 या दूसरे असंबंधित टूल नहीं दिखेंगे।
+
+### 5\. 2,000 Tools का Central Master Registry
+
+यह पूरी वेबसाइट का सबसे महत्वपूर्ण हिस्सा होगा। सभी 2,000 टूल एक ही Registry से नियंत्रित होंगे।
+
+हर टूल का रिकॉर्ड:
+
+| Field          | काम                      |
+| -------------- | ------------------------ |
+| tool_id        | स्थायी पहचान             |
+| number         | 1–2000                   |
+| name           | टूल का नाम               |
+| category       | टूल की Category          |
+| input_formats  | स्वीकार होने वाली फाइलें |
+| output_formats | बनने वाली फाइल           |
+| slug           | URL                      |
+| engine         | कन्वर्ज़न इंजन           |
+| settings       | उपलब्ध विकल्प            |
+| max_file_size  | फाइल सीमा                |
+| status         | स्थिति                   |
+| test_status    | टेस्ट का परिणाम          |
+| translations   | भाषा के अनुसार टेक्स्ट   |
+| seo_status     | Index या Noindex         |
+| aliases        | दूसरे नाम और एक्सटेंशन   |
+
+टूल के Status:
+
+* `draft` — अभी तैयार नहीं
+
+* `testing` — टेस्ट चल रहा है
+
+* `active` — सही काम करता है
+
+* `maintenance` — अस्थायी रूप से बंद
+
+* `failed` — टेस्ट में असफल
+
+* `unpublished` — सार्वजनिक नहीं
+
+Duplicate नियंत्रण: JPG और JPEG जैसे एक ही काम करने वाले नामों को अलग-अलग नकली टूल नहीं बनाया जाएगा। जहाँ वे एक ही वास्तविक कन्वर्ज़न हैं, वहाँ Alias और Canonical URL इस्तेमाल होगा।
+
+### 6\. 50 Languages का Complete i18n System
+
+आपके दिए हुए 50 भाषा कोड, Native Names और दिशा को ही आधिकारिक सूची माना जाएगा। किसी भाषा को हटाया नहीं जाएगा।
+
+### सभी 50 भाषाएँ
+
+| #   | Code | Native Name        | Direction |
+| --- | ---- | ------------------ | --------- |
+| 1   | en   | English            | LTR       |
+| 2   | zh   | 中文                 | LTR       |
+| 3   | hi   | हिन्दी             | LTR       |
+| 4   | es   | Español            | LTR       |
+| 5   | ar   | العربية            | RTL       |
+| 6   | fr   | Français           | LTR       |
+| 7   | bn   | বাংলা              | LTR       |
+| 8   | pt   | Português          | LTR       |
+| 9   | ru   | Русский            | LTR       |
+| 10  | ur   | اردو               | RTL       |
+| 11  | id   | Bahasa Indonesia   | LTR       |
+| 12  | de   | Deutsch            | LTR       |
+| 13  | ja   | 日本語                | LTR       |
+| 14  | pcm  | Naijá              | LTR       |
+| 15  | mr   | मराठी              | LTR       |
+| 16  | te   | తెలుగు             | LTR       |
+| 17  | tr   | Türkçe             | LTR       |
+| 18  | ta   | தமிழ்              | LTR       |
+| 19  | vi   | Tiếng Việt         | LTR       |
+| 20  | ko   | 한국어                | LTR       |
+| 21  | it   | Italiano           | LTR       |
+| 22  | arz  | مصرى               | RTL       |
+| 23  | th   | ไทย                | LTR       |
+| 24  | gu   | ગુજરાતી            | LTR       |
+| 25  | fa   | فارسی              | RTL       |
+| 26  | pl   | Polski             | LTR       |
+| 27  | kn   | ಕನ್ನಡ              | LTR       |
+| 28  | bho  | भोजपुरी            | LTR       |
+| 29  | ha   | Hausa              | LTR       |
+| 30  | awa  | अवधी               | LTR       |
+| 31  | my   | မြန်မာ             | LTR       |
+| 32  | uk   | Українська         | LTR       |
+| 33  | nl   | Nederlands         | LTR       |
+| 34  | yo   | Yorùbá             | LTR       |
+| 35  | su   | Basa Sunda         | LTR       |
+| 36  | tl   | Tagalog / Filipino | LTR       |
+| 37  | ml   | മലയാളം             | LTR       |
+| 38  | mai  | मैथिली             | LTR       |
+| 39  | uz   | Oʻzbekcha          | LTR       |
+| 40  | am   | አማርኛ               | LTR       |
+| 41  | sd   | سنڌي / सिन्धी      | RTL       |
+| 42  | ro   | Română             | LTR       |
+| 43  | ig   | Igbo               | LTR       |
+| 44  | pa   | ਪੰਜਾਬੀ / पंजाबी    | LTR       |
+| 45  | km   | ខ្មែរ              | LTR       |
+| 46  | az   | Azərbaycanca       | LTR       |
+| 47  | so   | Soomaali           | LTR       |
+| 48  | ne   | नेपाली             | LTR       |
+| 49  | af   | Afrikaans          | LTR       |
+| 50  | si   | සිංහල              | LTR       |
+
+### i18n की तकनीकी बनावट
+
+### Central Translation Architecture
+
+Language Switcher
+
+यूज़र भाषा चुनता है
+
+Central i18n Engine
+
+Language code • Translation keys • Fallback • Plural rules
+
+Header और Navigation
+
+Tool Pages और Cards
+
+Search और Filters
+
+Buttons और Forms
+
+Toasts और Modals
+
+SEO और Metadata
+
+API और Dynamic Content
+
+Admin Dashboard
+
+Translated Interface
+
+चुनी हुई भाषा + सही दिशा + सही फ़ॉन्ट
+
+### आवश्यक i18n नियम
+
+A. एक केंद्रीय Translation Dictionary
+
+हर UI टेक्स्ट को Key से बुलाया जाएगा। उदाहरण:
+
+```ts
+t("common.search")
+t("common.upload")
+t("common.download")
+t("common.cancel")
+t("common.convert")
+t("common.language")
+t("tool.inputFormat")
+t("tool.outputFormat")
+t("tool.conversionComplete")
+t("tool.conversionFailed")
+t("errors.invalidFile")
+t("errors.fileTooLarge")
+t("seo.homeTitle")
+```
+
+किसी React Component, HTML Template या Button में सीधे English UI Text नहीं लिखा जाएगा। File extensions, तकनीकी format नाम और user द्वारा अपलोड किए गए वास्तविक file names को अनावश्यक रूप से translate नहीं किया जाएगा।
+
+B. Translation Files का Structure
+
+```text
+src/i18n/
+├── config.ts
+├── language-list.ts
+├── locale-loader.ts
+├── translation-validator.ts
+├── fallback.ts
+├── formatters.ts
+└── locales/
+    ├── en/
+    ├── zh/
+    ├── hi/
+    ├── es/
+    ├── ar/
+    ├── ur/
+    ├── fa/
+    ├── sd/
+    └── ... बाकी सभी भाषाएँ
+```
+
+हर भाषा के अंदर एक समान keys होंगी। कोई खाली Translation, `undefined` या गायब Key स्वीकार नहीं होगी।
+
+C. भाषा बदलते ही पूरा UI बदले
+
+* `localStorage` में चुनी भाषा सुरक्षित रहे।
+
+* अगली बार वेबसाइट खोलने पर वही भाषा खुले।
+
+* Searchable Language Switcher हो।
+
+* भाषा बदलते ही पूरा React UI दोबारा सही भाषा में Render हो।
+
+* `<html lang="...">` और `<html dir="...">` अपडेट हों।
+
+* API, RSS और डायनामिक कंटेंट की भाषा भी चुनी भाषा के अनुसार हो।
+
+* जिस API में भाषा उपलब्ध न हो, वहाँ गलत अनुवाद दिखाने के बजाय साफ़ बताया जाए कि कंटेंट मूल भाषा में है।
+
+D. RTL भाषा का पूरा समर्थन
+
+RTL भाषाएँ: `ar`, `ur`, `fa`, `arz`, `sd`।
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+बाकी भाषाओं के लिए `dir="ltr"`।
+
+CSS में `margin-left` और `margin-right` के बजाय `margin-inline-start`, `margin-inline-end`, `padding-inline` जैसे Logical Properties इस्तेमाल होंगे। इससे Arabic, Urdu और Persian में Header, Cards, Icons, Forms और Layout उलटे या टूटे हुए नहीं दिखेंगे।
+
+E. Font और Text Rendering
+
+* Latin, Devanagari, Arabic, CJK, Thai, Khmer, Myanmar और अन्य Scripts के लिए उपयुक्त Font Fallback।
+
+* ज़रूरत के अनुसार Font Subsetting और Unicode Coverage Testing।
+
+* लंबे शब्द, बड़ी Headlines और अलग-अलग Text Length के लिए Responsive Layout।
+
+* Numbers, Dates, Currency और File Sizes के लिए Locale-aware Formatting।
+
+F. Translation Quality और Fallback
+
+Fallback English होगा, लेकिन उसे चुपचाप छिपाया नहीं जाएगा।
+
+* गायब Key पर Development Console Warning।
+
+* Production में Translation Error Logging।
+
+* Translation Completeness Report।
+
+* सभी 50 भाषाओं के लिए Missing-Key Test।
+
+* RTL और LTR Screenshot/Layout Tests।
+
+* Hindi, Bhojpuri, Awadhi, Maithili, Naijá और अन्य कम-संसाधन वाली भाषाओं के लिए मानव समीक्षा।
+
+महत्वपूर्ण: 50 भाषाओं में मशीन से शुरुआती अनुवाद बनाना संभव है, लेकिन हर भाषा का स्वाभाविक और 100% सही अनुवाद बिना भाषा विशेषज्ञों की समीक्षा के गारंटी नहीं किया जा सकता। इसलिए हर भाषा का `review_status` भी रखा जाएगा।
+
+### 50 भाषाओं के लिए अनिवार्य UI Translation Groups
+
+| Group         | इसमें आने वाले टेक्स्ट                      |
+| ------------- | ------------------------------------------- |
+| Common        | Search, Upload, Download, Cancel, Save      |
+| Navigation    | Home, All Tools, Categories, Popular        |
+| Upload        | Choose File, Drag & Drop, Browse            |
+| Conversion    | Convert, Processing, Completed, Failed      |
+| Errors        | Invalid File, Unsupported Format, Too Large |
+| Settings      | Quality, Resolution, Compression, Language  |
+| Search        | Suggestions, No Results, Clear Search       |
+| Tool Details  | Input, Output, Supported Formats            |
+| Security      | Privacy, File Deletion, Secure Processing   |
+| SEO           | Title, Description, Breadcrumb, FAQ         |
+| Accessibility | Aria Labels, Screen Reader Labels           |
+| Notifications | Success, Warning, Error, Information        |
+| Admin         | Tool Status, Testing, Logs, Reports         |
+
+हर Group की सभी Keys 50 भाषाओं में पूरी होंगी। इस प्रकार अनुवाद सिर्फ Header तक सीमित नहीं रहेगा।
+
+### 7\. Search और 2,000 Tools Discovery System
+
+Search पूरी वेबसाइट का मुख्य रास्ता होगा।
+
+* Tool Name से Search
+
+* Input Format से Search
+
+* Output Format से Search
+
+* Alias से Search
+
+* Typo Tolerance
+
+* Autocomplete
+
+* Popular Search Suggestions
+
+* Category Filters
+
+* Language-aware Search
+
+* Mobile Search
+
+* No Result पर वास्तविक उपलब्ध विकल्प
+
+उदाहरण: यूज़र `PDF to Word`, `PDF to DOCX` या `Convert PDF into Word` खोजे तो एक ही सही Tool दिखाई दे।
+
+### 8\. Conversion Engine Architecture
+
+यहाँ सबसे महत्वपूर्ण तकनीकी निर्णय है।
+
+आपकी पुरानी पाबंदी के अनुसार Hosting को GitHub-friendly रखना है और Cloudflare या अन्य अलग Hosting Providers पर निर्भर नहीं करना है। इसलिए रोडमैप में GitHub Repository + GitHub Pages + Browser-side Processing को प्राथमिकता रख रहा हूँ।
+
+| Technology         | उपयोग                                |
+| ------------------ | ------------------------------------ |
+| React + TypeScript | Frontend                             |
+| Vite               | Build System                         |
+| Tailwind CSS       | Responsive Design                    |
+| GitHub Repository  | Source Code                          |
+| GitHub Actions     | Automated Build और Tests             |
+| GitHub Pages       | Static Website Hosting               |
+| Web Workers        | Background Browser Tasks             |
+| WebAssembly        | Browser में समर्थित Heavy Processing |
+| IndexedDB          | Local Settings और वैकल्पिक History   |
+| JSON Registry      | 2,000 Tool Records                   |
+| i18n Engine        | 50 भाषाएँ                            |
+
+महत्वपूर्ण Hosting सीमा: GitHub Pages एक Static Hosting सेवा है। यह अपने आप में Backend Server, FFmpeg Server, Queue, Database API या भारी Server-side Conversion Engine नहीं देता। इसलिए भारी वीडियो, बड़े दस्तावेज़, OCR, Speech-to-Text और कुछ जटिल फ़ाइलों के लिए केवल GitHub Pages से हर तरह का कन्वर्ज़न संभव होने की गारंटी नहीं है।
+
+इस रोडमैप में ऐसे टूल तभी Active होंगे जब उनका Browser-side Engine वास्तव में सही काम करे। किसी Tool को नकली Convert Button के साथ Active नहीं दिखाया जाएगा।
+
+### Conversion Engine के उदाहरण
+
+| कार्य          | संभावित Engine                                  |
+| -------------- | ----------------------------------------------- |
+| PDF Processing | PDF.js, pdf-lib                                 |
+| Images         | Browser Canvas, WebAssembly आधारित Image Engine |
+| Audio          | Web Audio API, समर्थित WASM Engine              |
+| Video          | WebCodecs, FFmpeg.wasm जहाँ समर्थित हो          |
+| Archives       | fflate, JSZip                                   |
+| eBooks         | उपयुक्त Browser-compatible Parser               |
+| OCR            | Tesseract.js                                    |
+| Subtitles      | VTT/SRT Parser                                  |
+| Data           | CSV/JSON/XML Libraries                          |
+| Fonts          | Font Parsing Libraries                          |
+| CAD/3D         | संबंधित Format Parsers और WASM Engines          |
+
+हर Engine का चयन Input/Output Format, गुणवत्ता, ब्राउज़र सपोर्ट, RAM और Processing Time के परीक्षण के बाद होगा।
+
+### 9\. हर कन्वर्ज़न का पूरा Workflow
+
+* File Upload
+
+    यूज़र फाइल चुनेगा या Drag & Drop करेगा।
+
+* File Validation
+
+    फाइल का वास्तविक Format, MIME Type, Size और Signature जाँची जाएगी।
+
+* Engine Selection
+
+    Registry से सही Conversion Engine चुना जाएगा।
+
+* Processing
+
+    Browser Worker या WASM Engine में वास्तविक कन्वर्ज़न होगा।
+
+* Output Verification
+
+    तैयार फाइल की वैधता, Extension, MIME और गुणवत्ता जाँची जाएगी।
+
+* Download
+
+    सही फाइल डाउनलोड होगी। कोई नकली Download Link नहीं।
+
+* Cleanup
+
+    अस्थायी डेटा और Object URLs हटाए जाएँगे।
+
+प्रोग्रेस वास्तविक Processing से आएगी। सिर्फ दिखाने के लिए 0–100% की नकली प्रोग्रेस नहीं चलेगी।
+
+### 10\. Advanced Features
+
+| Feature               | कार्य                             |
+| --------------------- | --------------------------------- |
+| Batch Conversion      | एक साथ कई फाइलें                  |
+| ZIP Download          | कई परिणाम एक ZIP में              |
+| File Preview          | समर्थित फाइलों का Preview         |
+| Quality Control       | गुणवत्ता और Compression           |
+| Output Rename         | डाउनलोड से पहले नाम बदलना         |
+| Conversion History    | वैकल्पिक Local History            |
+| Favorites             | पसंदीदा Tools                     |
+| Recent Tools          | हाल में उपयोग किए टूल             |
+| Auto Format Detection | फाइल Format पहचानना               |
+| Smart Settings        | Format के अनुसार Settings         |
+| PWA                   | Installable Website               |
+| Offline Mode          | समर्थित टूल Offline               |
+| Dark / Light Mode     | Theme Switching                   |
+| 50 Languages          | पूरा Multilingual UI              |
+| RTL Support           | सही Right-to-Left Layout          |
+| Accessibility         | Keyboard और Screen Reader Support |
+
+हर सुविधा केवल उन्हीं टूल पर दिखाई जाएगी जिनमें वह सच में समर्थित हो।
+
+### 11\. SEO — 2,000 Tools के लिए
+
+हर टूल के लिए अलग SEO जानकारी:
+
+* Unique Page Title
+
+* Unique Meta Description
+
+* Canonical URL
+
+* H1 Heading
+
+* Open Graph
+
+* Twitter Metadata
+
+* Breadcrumb Structured Data
+
+* FAQ Structured Data जहाँ लागू हो
+
+* संबंधित टूल के Internal Links
+
+* Sitemap में सही URL
+
+* चुनी हुई भाषा का सही Metadata
+
+* सही `hreflang` संबंध
+
+Indexing का नियम: जो Tool काम नहीं करता, Duplicate है, या केवल नाम बदलकर बनाया गया है, उसे Search Engine में Index नहीं करेंगे। सभी 2,000 URLs का लक्ष्य रहेगा, लेकिन Indexing वास्तविक गुणवत्ता पर निर्भर होगी।
+
+उदाहरण:
+
+```text
+/tools/pdf-to-word/
+/tools/word-to-pdf/
+/tools/pdf-to-jpg/
+/tools/jpg-to-pdf/
+/tools/mp4-to-mp3/
+/tools/mp3-to-wav/
+/tools/mp3-to-text/
+/tools/mp4-to-srt/
+```
+
+भाषा के अनुसार इनके स्थानीयकृत URL और Metadata भी एक ही URL नीति से बनेंगे।
+
+### 12\. Security और Privacy
+
+* फाइल के वास्तविक Content की जाँच।
+
+* गलत Extension वाली फाइल अस्वीकार।
+
+* File Size Limits।
+
+* Browser Memory Limits।
+
+* ZIP Bomb और Malformed File सुरक्षा।
+
+* SVG और HTML जैसे सक्रिय Content को सुरक्षित तरीके से Handle करना।
+
+* अस्थायी फाइलों की सफाई।
+
+* User की फाइल बिना अनुमति Server पर भेजना नहीं।
+
+* संवेदनशील फाइलों को अनावश्यक रूप से Store नहीं करना।
+
+* Download URL और Object URL Cleanup।
+
+* Admin Routes की सुरक्षा।
+
+* Dependency और Security Audits।
+
+क्योंकि इस Hosting मॉडल में Processing यूज़र के Browser पर होगी, बड़ी फाइलों के लिए RAM, Battery और Device क्षमता भी ध्यान में रखनी होगी।
+
+### 13\. Admin Dashboard
+
+![Desktop Operations Dashboard — UI & mockups prompt for GPT-image-2](https://images.openai.com/static-rsc-4/M-dxzoxHxsSJ5vKdbdcykcxpiw-jExMftpX86TlIzdzYSBoHeXBTL4YJCIIZ3GpCjJpKomy4hlp1dVucWyDyoX2P9C0yYb_KthF6IGrjyINlaTW-q8YLvVQENTBI-Skzfl2HdKqWhXxJYxExPC2wt1GZtJF-4znh-sRRTlHLg0Oln2HDCY09buDLCHrMEq16?purpose=fullsize)
+
+Admin Dashboard में ये Modules होंगे:
+
+* 2,000 Tools Registry
+
+* Add / Edit / Unpublish Tool
+
+* Category Management
+
+* Conversion Engine Mapping
+
+* Test Results
+
+* Translation Management
+
+* Missing Translation Report
+
+* Language Review Status
+
+* SEO Status
+
+* Sitemap Generator
+
+* Error Logs
+
+* Failed Tool Reports
+
+* User Feedback
+
+* Abuse Reports
+
+* Website Settings
+
+* Deployment Status
+
+* Version History
+
+* Maintenance Mode
+
+Admin Dashboard सिर्फ अधिकृत Admin के लिए होगा। GitHub Repository में Secret या Password Hardcode नहीं होगा।
+
+### 14\. Website का Recommended Folder Structure
+
+```text
+2000-CONVERTER/
+│
+├── public/
+│   ├── icons/
+│   ├── fonts/
+│   ├── images/
+│   ├── robots.txt
+│   └── sitemap.xml
+│
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── layouts/
+│   ├── pages/
+│   │   ├── Home/
+│   │   ├── Tools/
+│   │   ├── Categories/
+│   │   ├── Legal/
+│   │   └── Admin/
+│   │
+│   ├── registry/
+│   │   ├── tools.json
+│   │   ├── categories.json
+│   │   ├── aliases.json
+│   │   └── schema.ts
+│   │
+│   ├── engines/
+│   │   ├── documents/
+│   │   ├── images/
+│   │   ├── audio/
+│   │   ├── video/
+│   │   ├── archives/
+│   │   ├── ebooks/
+│   │   ├── subtitles/
+│   │   ├── data/
+│   │   ├── fonts/
+│   │   └── 3d/
+│   │
+│   ├── i18n/
+│   │   ├── config.ts
+│   │   ├── language-list.ts
+│   │   ├── locale-loader.ts
+│   │   ├── fallback.ts
+│   │   ├── validator.ts
+│   │   └── locales/
+│   │
+│   ├── workers/
+│   ├── hooks/
+│   ├── services/
+│   ├── utils/
+│   ├── styles/
+│   └── seo/
+│
+├── scripts/
+│   ├── validate-registry.mjs
+│   ├── check-duplicates.mjs
+│   ├── check-translations.mjs
+│   ├── generate-sitemap.mjs
+│   ├── generate-tool-pages.mjs
+│   └── run-tool-tests.mjs
+│
+├── tests/
+│   ├── tools/
+│   ├── i18n/
+│   ├── rtl/
+│   ├── security/
+│   ├── seo/
+│   └── ui/
+│
+├── .github/
+│   └── workflows/
+│
+├── package.json
+└── vite.config.ts
+```
+
+यह प्रस्तावित Structure है। इसे मौजूदा Repository में जोड़ते समय पहले से बने Components और Features को हटाकर दोबारा बनाने के बजाय उन्हीं को सुरक्षित रखते हुए विस्तार किया जाएगा।
+
+### 15\. Automated Testing और Quality Control
+
+हर Tool के लिए ये टेस्ट होंगे:
+
+* सही Input फाइल।
+
+* गलत Extension।
+
+* Corrupt फाइल।
+
+* Unsupported Format।
+
+* बहुत बड़ी फाइल।
+
+* सही Output Extension।
+
+* Output File खुलती है या नहीं।
+
+* Output में Content मौजूद है या नहीं।
+
+* Batch Conversion।
+
+* Mobile Browser।
+
+* Desktop Browser।
+
+* Processing Cancellation।
+
+* Memory Cleanup।
+
+50 भाषाओं के लिए अलग टेस्ट:
+
+* सभी 50 Language Codes उपलब्ध।
+
+* सभी Translation Keys मौजूद।
+
+* कोई खाली Value नहीं।
+
+* कोई `undefined` Text नहीं।
+
+* RTL में सही Layout।
+
+* सही HTML `lang` और `dir`।
+
+* सभी Buttons और Labels अनुवादित।
+
+* Title और Meta Description स्थानीयकृत।
+
+* Font और Unicode Rendering सही।
+
+GitHub Actions में Build, Lint, Type Check, Registry Validation, Translation Validation, Duplicate Check और Automated Tests चलेंगे। कोई जरूरी टेस्ट फेल होने पर Production Deployment रोक दिया जाएगा।
+
+### 16\. Monetization और Income System
+
+वेबसाइट पर कमाई के लिए:
+
+* स्पष्ट रूप से चिन्हित Sponsored Placement।
+
+* वास्तविक Tool Usage के अनुसार विज्ञापन।
+
+* गलत Download Button के रूप में विज्ञापन नहीं।
+
+* Forced Redirect नहीं।
+
+* User की फाइलों के नाम या Content पर विज्ञापन आधारित Tracking नहीं।
+
+* भविष्य में Premium Features, यदि वास्तविक लागत और माँग इसकी अनुमति दें।
+
+विज्ञापन से आय की कोई निश्चित गारंटी नहीं है। पहले Website की गुणवत्ता, सुरक्षा और उपयोगिता प्राथमिकता होगी।
+
+### 17\. पूरा Implementation Roadmap — चरणबद्ध
+
+| चरण | काम                           | पूरा होने की शर्त                    |
+| --- | ----------------------------- | ------------------------------------ |
+| 1   | 2,000 Catalogue Audit         | Registry साफ़ और Duplicate जाँचे हुए |
+| 2   | Existing Website Preservation | पुराने Features और Design सुरक्षित   |
+| 3   | Core Architecture             | React, Vite, TypeScript              |
+| 4   | 50-Language i18n              | सभी Keys और RTL Tests पास            |
+| 5   | Homepage और Navigation        | Responsive UI                        |
+| 6   | Search और Categories          | सभी 2,000 Tools खोजे जा सकें         |
+| 7   | Individual Tool Pages         | हर Tool का अपना URL                  |
+| 8   | Conversion Engines            | वास्तविक कन्वर्ज़न                   |
+| 9   | File Security                 | Validation और Cleanup                |
+| 10  | SEO                           | Metadata और Sitemap                  |
+| 11  | Admin Dashboard               | Registry और Translation Control      |
+| 12  | Automated Testing             | Build और Quality Gates               |
+| 13  | Performance                   | Mobile और Desktop Optimization       |
+| 14  | Production Launch             | केवल Verified Tools प्रकाशित         |
+
+### 18\. Final Launch Checklist
+
+Production Launch Readiness
+
+### 0/15
+
+2,000 टूल की Master Registry तैयार
+
+Duplicate और Alias जाँच पूरी
+
+हर टूल का अपना सही URL
+
+50 भाषाओं की सूची और Native Names पूरी
+
+हर भाषा की सभी UI Keys उपलब्ध
+
+RTL और LTR Layout टेस्ट पास
+
+Search और Category Filters काम करते हों
+
+हर Active Tool वास्तविक कन्वर्ज़न करे
+
+Output फाइल की जाँच हो
+
+मोबाइल और लैपटॉप पर UI सही हो
+
+SEO और Sitemap Validation पूरी
+
+Privacy और Security Tests पास
+
+Admin Dashboard सुरक्षित हो
+
+GitHub Actions Build और Tests पास
+
+केवल Verified Tools Production में प्रकाशित
+
+Checklist Reset
+
+### 19\. अंतिम तकनीकी निर्णय
+
+मेरी तरफ से इस प्रोजेक्ट का अंतिम नाम और लक्ष्य:
+
+### 2000-CONVERTER
+
+### Global File Conversion Platform
+
+* कुल टूल: 2,000
+
+* भाषाएँ: 50
+
+* भाषा दिशा: LTR + RTL
+
+* Frontend: React + TypeScript + Vite
+
+* Hosting: GitHub Pages
+
+* Automation: GitHub Actions
+
+* Processing: Browser + Web Workers + WASM
+
+* SEO: प्रत्येक वास्तविक Tool का अलग URL
+
+* Publishing: Verified Tools Only
+
+* मुख्य नियम: No Dummy, No Duplicate, No Fake Conversion
+
+एक ज़रूरी सीमा: GitHub Pages पर बिना किसी Backend या अलग Processing Server के 2,000 प्रकार के सभी भारी कन्वर्ज़न चलाने का दावा सही नहीं होगा। इसलिए 2,000 टूल वेबसाइट में व्यवस्थित रहेंगे, लेकिन हर टूल का Active होना उसकी तकनीकी क्षमता और टेस्ट पर निर्भर होगा।
+
+### अब मौजूदा वेबसाइट में इसे लागू करने के लिए
+
+आपके पुराने Design और Features को सुरक्षित रखने के लिए मुझे आपकी वर्तमान वेबसाइट की असली Repository चाहिए। पिछली जानकारी के अनुसार पहले आपने GitHub-only और Cloudflare/अन्य Providers पर निर्भर न रहने की शर्त रखी थी, इसलिए ऊपर वही Hosting मॉडल रखा है।
+
+अपनी 2,000-CONVERTER वेबसाइट का GitHub Repository Link भेज दीजिए। फिर मौजूदा Code और Features के अनुसार इसी Roadmap को वास्तविक Implementation Plan में बदल सकेंगे—बिना पुरानी वेबसाइट को रीसेट किए।

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "document",
+    "slug": "document",
+    "nameKey": "categories.document",
+    "descKey": "categories.documentDesc",
+    "total_tools": 410,
+    "active_tools": 182
+  },
+  {
+    "id": "image",
+    "slug": "image",
+    "nameKey": "categories.image",
+    "descKey": "categories.imageDesc",
+    "total_tools": 425,
+    "active_tools": 138
+  },
+  {
+    "id": "video",
+    "slug": "video",
+    "nameKey": "categories.video",
+    "descKey": "categories.videoDesc",
+    "total_tools": 362,
+    "active_tools": 16
+  },
+  {
+    "id": "audio",
+    "slug": "audio",
+    "nameKey": "categories.audio",
+    "descKey": "categories.audioDesc",
+    "total_tools": 279,
+    "active_tools": 26
+  },
+  {
+    "id": "ebook",
+    "slug": "ebook",
+    "nameKey": "categories.ebook",
+    "descKey": "categories.ebookDesc",
+    "total_tools": 153,
+    "active_tools": 18
+  },
+  {
+    "id": "data",
+    "slug": "data",
+    "nameKey": "categories.data",
+    "descKey": "categories.dataDesc",
+    "total_tools": 195,
+    "active_tools": 139
+  },
+  {
+    "id": "subtitle",
+    "slug": "subtitle",
+    "nameKey": "categories.subtitle",
+    "descKey": "categories.subtitleDesc",
+    "total_tools": 78,
+    "active_tools": 72
+  },
+  {
+    "id": "archive",
+    "slug": "archive",
+    "nameKey": "categories.archive",
+    "descKey": "categories.archiveDesc",
+    "total_tools": 55,
+    "active_tools": 6
+  },
+  {
+    "id": "font",
+    "slug": "font",
+    "nameKey": "categories.font",
+    "descKey": "categories.fontDesc",
+    "total_tools": 43,
+    "active_tools": 9
+  }
+]

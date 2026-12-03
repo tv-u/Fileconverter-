@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>GOO CONVERT FILE</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var query = window.location.search;
+        var hash = window.location.hash;
+        sessionStorage.setItem('goo_convert_spa_redirect', path + query + hash);
+        window.location.replace('/');
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
