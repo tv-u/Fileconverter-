@@ -80,8 +80,8 @@ export async function detectMagicFormat(file: File): Promise<{ detectedFormat: s
     return { detectedFormat: ext === 'tgz' ? 'tgz' : 'gz', isBinary: true };
   }
   if (startsWithBytes(headerSlice, [0x50, 0x4b, 0x03, 0x04]) || startsWithBytes(headerSlice, [0x50, 0x4b, 0x05, 0x06])) {
-    // ZIP container: docx, xlsx, odt, ods, epub, cbz, htmlz, txtz, zip
-    if (['docx', 'xlsx', 'odt', 'ods', 'epub', 'cbz', 'htmlz', 'txtz'].includes(ext)) {
+    // ZIP container: docx, xlsx, pptx, odt, ods, epub, cbz, htmlz, txtz, zip
+    if (['docx', 'xlsx', 'pptx', 'odt', 'ods', 'epub', 'cbz', 'htmlz', 'txtz'].includes(ext)) {
       return { detectedFormat: ext, isBinary: true };
     }
     return { detectedFormat: 'zip', isBinary: true };
@@ -188,22 +188,24 @@ export async function validateInputFile(
     };
   }
 
-  // Strict binary magic check for key binary types
+  // Strict binary magic check for key binary types (skip strict single-type mismatch when tool allows multiple image formats)
   const primary = allowedFormats[0];
-  if (primary === 'pdf' && detectedFormat !== 'pdf') {
-    return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing %PDF- file header.' };
-  }
-  if (primary === 'png' && detectedFormat !== 'png') {
-    return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing PNG signature.' };
-  }
-  if ((primary === 'jpg' || primary === 'jfif') && detectedFormat !== 'jpg' && detectedFormat !== 'jfif') {
-    return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing JPEG SOI signature.' };
-  }
-  if (primary === 'gif' && detectedFormat !== 'gif') {
-    return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing GIF8 header.' };
-  }
-  if (primary === 'zip' && detectedFormat !== 'zip') {
-    return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing PK ZIP signature.' };
+  if (allowedFormats.length === 1) {
+    if (primary === 'pdf' && detectedFormat !== 'pdf') {
+      return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing %PDF- file header.' };
+    }
+    if (primary === 'png' && detectedFormat !== 'png') {
+      return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing PNG signature.' };
+    }
+    if ((primary === 'jpg' || primary === 'jfif') && detectedFormat !== 'jpg' && detectedFormat !== 'jfif') {
+      return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing JPEG SOI signature.' };
+    }
+    if (primary === 'gif' && detectedFormat !== 'gif') {
+      return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing GIF8 header.' };
+    }
+    if (primary === 'zip' && detectedFormat !== 'zip') {
+      return { valid: false, errorKey: 'errors.mimeMismatch', errorDetail: 'Missing PK ZIP signature.' };
+    }
   }
 
   return { valid: true, detectedFormat };
@@ -218,7 +220,7 @@ export async function verifyOutputBlob(blob: Blob, targetFormat: string): Promis
   if (targetFormat === 'gif') return asciiAt(head, 0, 4) === 'GIF8';
   if (targetFormat === 'bmp') return startsWithBytes(head, [0x42, 0x4d]);
   if (targetFormat === 'ico') return startsWithBytes(head, [0x00, 0x00, 0x01, 0x00]);
-  if (['zip', 'docx', 'xlsx', 'epub', 'cbz', 'htmlz', 'txtz'].includes(targetFormat)) {
+  if (['zip', 'docx', 'xlsx', 'pptx', 'epub', 'cbz', 'htmlz', 'txtz'].includes(targetFormat)) {
     return startsWithBytes(head, [0x50, 0x4b, 0x03, 0x04]) || startsWithBytes(head, [0x50, 0x4b, 0x05, 0x06]);
   }
   if (targetFormat === 'gz' || targetFormat === 'tgz') return startsWithBytes(head, [0x1f, 0x8b]);

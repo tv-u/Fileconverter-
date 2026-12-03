@@ -19,6 +19,19 @@ export interface ConversionProgress {
   detail?: string;
 }
 
+export interface PdfAnnotationShape {
+  kind: 'rect' | 'circle' | 'arrow' | 'line' | 'text';
+  page: number; // 1-indexed
+  xPct: number; // 0..1 from left
+  yPct: number; // 0..1 from top
+  wPct?: number; // 0..1
+  hPct?: number; // 0..1
+  color: string;
+  strokeWidth?: number;
+  text?: string;
+  fontSize?: number;
+}
+
 export interface ConversionSettings {
   quality?: number; // 0.1 - 1.0
   resizeWidth?: number;
@@ -36,6 +49,26 @@ export interface ConversionSettings {
   compressionLevel?: number;
   title?: string;
   author?: string;
+  // Interactive PDF Suite settings
+  extraFiles?: File[];
+  pageRange?: string;
+  splitMode?: 'range' | 'all-zip';
+  rotationDegrees?: 90 | 180 | 270;
+  rotatePagesMode?: 'all' | 'range';
+  pdfCompressionMode?: 'structural' | 'balanced' | 'extreme';
+  password?: string;
+  ownerPassword?: string;
+  signatureDataUrl?: string;
+  drawingDataUrl?: string;
+  overlayImageFile?: File | null;
+  overlayPage?: number;
+  overlayXPct?: number;
+  overlayYPct?: number;
+  overlayWidthPct?: number;
+  annotations?: PdfAnnotationShape[];
+  formFieldValues?: Record<string, string | boolean>;
+  officialFormTemplate?: 'none' | 'job-application' | 'tax-invoice' | 'leave-request' | 'consent-declaration';
+  officialFormData?: Record<string, string>;
 }
 
 export interface ConversionResult {

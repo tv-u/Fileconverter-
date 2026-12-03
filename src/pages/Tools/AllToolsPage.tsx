@@ -199,7 +199,7 @@ export const AllToolsPage: React.FC<{ initialCategory?: CategoryId | 'all' }> = 
             aria-label="Sort converters"
             className="rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0A] px-3 py-2.5 text-sm font-medium text-slate-900 dark:text-white"
           >
-            <option value="number">{isHi ? 'क्रम: #001 – #2000' : 'Sort: Tool #001 – #2000'}</option>
+            <option value="number">{isHi ? 'क्रम: #001 – #2013' : 'Sort: Tool #001 – #2013'}</option>
             <option value="popular">{isHi ? 'लोकप्रिय सबसे पहले' : 'Sort: Popular First'}</option>
             <option value="alpha">{isHi ? 'नाम: A → Z' : 'Sort: A → Z'}</option>
           </select>

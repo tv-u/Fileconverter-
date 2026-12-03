@@ -212,6 +212,227 @@ async function createDocxFromText(text: string): Promise<Blob> {
   return Packer.toBlob(doc);
 }
 
+function escapeXml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function decodeXmlEntities(str: string): string {
+  return str
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, '&');
+}
+
+async function extractPptxText(buffer: ArrayBuffer): Promise<{ slideCount: number; slides: string[]; combinedText: string }> {
+  const zip = await JSZip.loadAsync(buffer);
+  const slidePaths = Object.keys(zip.files)
+    .filter((name) => /^ppt\/slides\/slide\d+\.xml$/i.test(name))
+    .sort((a, b) => {
+      const na = parseInt(a.match(/slide(\d+)\.xml/i)?.[1] || '0', 10);
+      const nb = parseInt(b.match(/slide(\d+)\.xml/i)?.[1] || '0', 10);
+      return na - nb;
+    });
+
+  if (slidePaths.length === 0) {
+    throw new Error('Invalid PPTX archive: no ppt/slides/slide*.xml slides found.');
+  }
+
+  const slides: string[] = [];
+  for (let idx = 0; idx < slidePaths.length; idx++) {
+    const xml = await zip.file(slidePaths[idx])!.async('string');
+    const paras: string[] = [];
+    const pMatches = xml.matchAll(/<a:p\b[^>]*>([\s\S]*?)<\/a:p>/g);
+    for (const pm of pMatches) {
+      const runs = [...pm[1].matchAll(/<a:t\b[^>]*>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXmlEntities(m[1]));
+      const line = runs.join('').trim();
+      if (line) paras.push(line);
+    }
+    slides.push(`Slide ${idx + 1}\n${paras.join('\n') || '(Empty slide)'}`);
+  }
+
+  return {
+    slideCount: slides.length,
+    slides,
+    combinedText: slides.join('\n\n---\n\n'),
+  };
+}
+
+async function createPptxFromPages(pages: string[], title = 'Converted Presentation'): Promise<Uint8Array> {
+  const cleanPages = pages.length > 0 ? pages : ['Converted document content'];
+  const zip = new JSZip();
+
+  const slideContentTypes = cleanPages
+    .map(
+      (_, i) =>
+        `<Override PartName="/ppt/slides/slide${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>`
+    )
+    .join('\n  ');
+
+  zip.file(
+    '[Content_Types].xml',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>
+  <Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>
+  <Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>
+  <Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>
+  ${slideContentTypes}
+</Types>`
+  );
+
+  zip.file(
+    '_rels/.rels',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>
+</Relationships>`
+  );
+
+  const presRels = [
+    `<Relationship Id="rIdMaster1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>`,
+    ...cleanPages.map(
+      (_, i) =>
+        `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${i + 1}.xml"/>`
+    ),
+  ].join('\n  ');
+
+  zip.file(
+    'ppt/_rels/presentation.xml.rels',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${presRels}
+</Relationships>`
+  );
+
+  const sldIdLst = cleanPages
+    .map((_, i) => `<p:sldId id="${256 + i}" r:id="rId${i + 1}"/>`)
+    .join('');
+
+  zip.file(
+    'ppt/presentation.xml',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdMaster1"/></p:sldMasterIdLst>
+  <p:sldIdLst>${sldIdLst}</p:sldIdLst>
+  <p:sldSz cx="12192000" cy="6858000"/>
+  <p:notesSz cx="6858000" cy="9144000"/>
+</p:presentation>`
+  );
+
+  zip.file(
+    'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`
+  );
+
+  zip.file(
+    'ppt/slideMasters/slideMaster1.xml',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+  <p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>
+</p:sldMaster>`
+  );
+
+  zip.file(
+    'ppt/slideLayouts/_rels/slideLayout1.xml.rels',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`
+  );
+
+  zip.file(
+    'ppt/slideLayouts/slideLayout1.xml',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">
+  <p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:spTree></p:cSld>
+</p:sldLayout>`
+  );
+
+  zip.file(
+    'ppt/theme/theme1.xml',
+    `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Office Theme">
+  <a:themeElements>
+    <a:clrScheme name="Office">
+      <a:dk1><a:srgbClr val="000000"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+      <a:dk2><a:srgbClr val="1F2937"/></a:dk2><a:lt2><a:srgbClr val="F3F4F6"/></a:lt2>
+      <a:accent1><a:srgbClr val="FF2E93"/></a:accent1><a:accent2><a:srgbClr val="FFE600"/></a:accent2>
+      <a:accent3><a:srgbClr val="00E0FF"/></a:accent3><a:accent4><a:srgbClr val="54FF5B"/></a:accent4>
+      <a:accent5><a:srgbClr val="A855F7"/></a:accent5><a:accent6><a:srgbClr val="FF5E3A"/></a:accent6>
+      <a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink>
+    </a:clrScheme>
+    <a:fontScheme name="Office">
+      <a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>
+      <a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont>
+    </a:fontScheme>
+    <a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>
+  </a:themeElements>
+</a:theme>`
+  );
+
+  for (let i = 0; i < cleanPages.length; i++) {
+    const pageText = (cleanPages[i] || `Slide ${i + 1} – ${title}`).slice(0, 6000);
+    const lines = pageText.split(/\r?\n/).filter(Boolean);
+    const bodyLines = lines.length > 0 ? lines : [`Slide ${i + 1}`];
+    const paragraphsXml = [
+      `<a:p><a:r><a:rPr lang="en-US" sz="2200" b="1"/><a:t>${escapeXml(`${title} — Slide ${i + 1}`)}</a:t></a:r></a:p>`,
+      ...bodyLines.map(
+        (line) => `<a:p><a:r><a:rPr lang="en-US" sz="1500"/><a:t>${escapeXml(line)}</a:t></a:r></a:p>`
+      ),
+    ].join('\n            ');
+
+    zip.file(
+      `ppt/slides/_rels/slide${i + 1}.xml.rels`,
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
+</Relationships>`
+    );
+
+    zip.file(
+      `ppt/slides/slide${i + 1}.xml`,
+      `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>
+      <p:grpSpPr/>
+      <p:sp>
+        <p:nvSpPr><p:cNvPr id="2" name="ContentBox"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>
+        <p:spPr>
+          <a:xfrm><a:off x="685800" y="548640"/><a:ext cx="10820400" cy="5760720"/></a:xfrm>
+          <a:prstGeom prst="rect"><a:avLst/></a:prstGeom>
+        </p:spPr>
+        <p:txBody>
+          <a:bodyPr wrap="square"/>
+          <a:lstStyle/>
+          ${paragraphsXml}
+        </p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:sld>`
+    );
+  }
+
+  return zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
+}
+
 export async function runPdfToImageEngine(ctx: EngineContext): Promise<ConversionResult> {
   const start = performance.now();
   const { file, targetFormat, settings, onProgress } = ctx;
@@ -302,13 +523,24 @@ export async function runDocumentEngine(ctx: EngineContext): Promise<ConversionR
   let htmlContent = '';
   let structuredData: unknown = null;
 
+  let sourcePages: string[] | null = null;
+
   if (srcExt === 'pdf') {
     const pages = await extractPdfText(await file.arrayBuffer(), onProgress);
+    sourcePages = pages;
     plainText = pages.join('\n\n');
     htmlContent = `<!doctype html><html><head><meta charset="utf-8"><title>${baseName}</title></head><body>\n${pages
       .map((p, idx) => `<section data-page="${idx + 1}"><p>${p.replace(/</g, '&lt;')}</p></section>`)
       .join('\n')}\n</body></html>\n`;
     structuredData = pages.map((text, idx) => ({ page: idx + 1, text }));
+  } else if (srcExt === 'pptx') {
+    const { slides, combinedText } = await extractPptxText(await file.arrayBuffer());
+    sourcePages = slides;
+    plainText = combinedText;
+    htmlContent = `<!doctype html><html><head><meta charset="utf-8"><title>${baseName}</title></head><body>\n${slides
+      .map((s, idx) => `<section data-slide="${idx + 1}"><p>${s.replace(/</g, '&lt;')}</p></section>`)
+      .join('\n')}\n</body></html>\n`;
+    structuredData = slides.map((text, idx) => ({ slide: idx + 1, text }));
   } else if (srcExt === 'docx') {
     const buf = await file.arrayBuffer();
     const resHtml = await mammoth.convertToHtml({ arrayBuffer: buf });
@@ -391,6 +623,32 @@ export async function runDocumentEngine(ctx: EngineContext): Promise<ConversionR
       elapsedMs: Math.round(performance.now() - start),
       previewType: 'text',
       previewText: plainText.slice(0, 3500),
+    };
+  }
+
+  if (targetFormat === 'pptx') {
+    const slideTexts =
+      sourcePages && sourcePages.length > 0
+        ? sourcePages
+        : plainText
+            .split(/\n{2,}/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+    const pptxBytes = await createPptxFromPages(slideTexts, baseName);
+    const blob = createSafeBlob(
+      pptxBytes,
+      'application/vnd.openxmlformats-officedocument.presentationml.presentation'
+    );
+    onProgress({ stage: 'completed', percent: 100 });
+    return {
+      blob,
+      filename: `${baseName}.pptx`,
+      mimeType: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      originalSize: file.size,
+      outputSize: blob.size,
+      elapsedMs: Math.round(performance.now() - start),
+      previewType: 'text',
+      previewText: `Generated ${Math.max(1, slideTexts.length)}-slide PPTX (${blob.size} bytes).\n\n${plainText.slice(0, 2000)}`,
     };
   }
 

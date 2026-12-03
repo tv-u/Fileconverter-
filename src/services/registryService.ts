@@ -204,6 +204,8 @@ export function searchTools(query: string, options: ToolSearchOptions = {}): Too
       score += 200;
     } else if (nameLower.includes(rawLower)) {
       score += 100;
+    } else if (tool.long_tail_keywords?.some((kw) => kw.toLowerCase().includes(rawLower))) {
+      score += 80;
     }
 
     if (isPairQuery && nonToTokens.length >= 2) {
@@ -217,6 +219,7 @@ export function searchTools(query: string, options: ToolSearchOptions = {}): Too
         if (src === tok || dst === tok) score += 50;
         else if (tool.slug.includes(tok) || nameLower.includes(tok)) score += 25;
         else if (tool.aliases.some((a) => a.includes(tok))) score += 20;
+        else if (tool.long_tail_keywords?.some((kw) => kw.toLowerCase().includes(tok))) score += 16;
         else if (tok.length >= 3 && (levenshtein(src, tok) <= 1 || levenshtein(dst, tok) <= 1)) score += 15;
       }
     }

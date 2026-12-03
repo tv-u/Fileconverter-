@@ -21,12 +21,12 @@ function flattenKeys(obj, prefix = '') {
   return out;
 }
 
-// 1. Validate Master 2,000-Tool Registry
+// 1. Validate Master 2,013-Tool Registry (2,000 original pair converters + 13 PDF Suite tools)
 const tools = JSON.parse(fs.readFileSync(path.join(root, 'src/registry/tools.json'), 'utf8'));
 const categories = JSON.parse(fs.readFileSync(path.join(root, 'src/registry/categories.json'), 'utf8'));
 
-if (!Array.isArray(tools) || tools.length !== 2000) {
-  fail(`Expected exactly 2000 tools, found ${tools.length}`);
+if (!Array.isArray(tools) || tools.length !== 2013) {
+  fail(`Expected 2013 tools (2000 original + 13 PDF Suite), found ${tools.length}`);
 }
 
 const seenIds = new Set();
@@ -39,11 +39,13 @@ for (let i = 0; i < tools.length; i++) {
   if (t.number !== i + 1) fail(`Sequential number mismatch at index ${i}: got ${t.number}`);
   if (seenIds.has(t.tool_id)) fail(`Duplicate tool_id: ${t.tool_id}`);
   if (seenSlugs.has(t.slug)) fail(`Duplicate slug: ${t.slug}`);
-  const pair = `${t.input_formats[0]}->${t.output_formats[0]}`;
-  if (seenPairs.has(pair)) fail(`Duplicate format pair: ${pair}`);
+  if (t.engine !== 'pdf-suite') {
+    const pair = `${t.input_formats[0]}->${t.output_formats[0]}`;
+    if (seenPairs.has(pair)) fail(`Duplicate format pair: ${pair}`);
+    seenPairs.add(pair);
+  }
   seenIds.add(t.tool_id);
   seenSlugs.add(t.slug);
-  seenPairs.add(pair);
 
   if (t.status === 'active') {
     activeCount++;
@@ -59,8 +61,8 @@ for (let i = 0; i < tools.length; i++) {
 }
 
 const catSum = categories.reduce((s, c) => s + c.total_tools, 0);
-if (catSum !== 2000) {
-  fail(`Category totals sum to ${catSum}, expected 2000`);
+if (catSum !== 2013) {
+  fail(`Category totals sum to ${catSum}, expected 2013`);
 }
 
 // 2. Validate 50 Languages & RTL/LTR

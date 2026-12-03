@@ -19,10 +19,14 @@ import {
 } from 'lucide-react';
 import { useRouter } from '../../app/RouterContext';
 import { MonetagSponsoredCard } from '../../components/MonetagSponsoredCard';
+import { PdfStudioControls } from '../../components/PdfStudioControls';
 import { ToolCard } from '../../components/ToolCard';
+import { ToolSignBadge } from '../../components/ToolSignBadge';
 import { executeTextConversion, executeToolConversion, isToolEngineActive } from '../../engines/engineRouter';
+import type { PdfFormFieldMeta } from '../../engines/pdfSuiteEngine';
 import type { ConversionProgress, ConversionResult, ConversionSettings } from '../../engines/types';
 import { useI18n } from '../../i18n/I18nContext';
+import { buildZeroCompetitionLongTailKeywords } from '../../seo/keywordGenerator';
 import { applyRouteSeo } from '../../seo/seoManager';
 import { consumePendingHandoffFiles } from '../../services/pendingFileService';
 import {
@@ -132,6 +136,9 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackMsg, setFeedbackMsg] = useState('');
   const [feedbackSent, setFeedbackSent] = useState(false);
+  const [stickyBannerVisible, setStickyBannerVisible] = useState(true);
+  const [detectedPageCount, setDetectedPageCount] = useState<number | null>(null);
+  const [acroFormFields, setAcroFormFields] = useState<PdfFormFieldMeta[]>([]);
 
   const [settings, setSettings] = useState<ConversionSettings>({
     quality: 0.92,
@@ -147,6 +154,11 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
     scale: 1.75,
     compressionLevel: 6,
     backgroundColor: '#FFFFFF',
+    pdfCompressionMode: 'balanced',
+    splitMode: 'range',
+    rotationDegrees: 90,
+    rotatePagesMode: 'all',
+    officialFormTemplate: 'job-application',
   });
 
   // Canonicalize alias URLs (e.g. /tools/pdf-to-word/ -> /converters/pdf-to-docx/)
@@ -190,23 +202,69 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
     };
   }, [tool?.tool_id]);
 
+  // Inspect first queued PDF automatically for page counts and fillable AcroForm fields
+  const firstPdfFile = queue[0]?.file;
+  useEffect(() => {
+    if (!tool || tool.engine !== 'pdf-suite' || !firstPdfFile) {
+      setDetectedPageCount(null);
+      setAcroFormFields([]);
+      return;
+    }
+    if (!firstPdfFile.name.toLowerCase().endsWith('.pdf')) {
+      setDetectedPageCount(null);
+      setAcroFormFields([]);
+      return;
+    }
+    let cancelled = false;
+    import('../../engines/pdfSuiteEngine')
+      .then(({ inspectPdfFile }) => inspectPdfFile(firstPdfFile))
+      .then((info) => {
+        if (!cancelled) {
+          setDetectedPageCount(info.pageCount);
+          setAcroFormFields(info.formFields);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setDetectedPageCount(null);
+          setAcroFormFields([]);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [tool?.engine, firstPdfFile]);
+
+  const longTailKeywords = useMemo(
+    () => (tool ? buildZeroCompetitionLongTailKeywords(tool, lang) : []),
+    [tool, lang]
+  );
+
   // Dynamic SEO & Structured Data
   useEffect(() => {
     if (!tool) return;
     const inputUpper = tool.input_formats.join(', ').toUpperCase();
     const outputUpper = tool.output_formats.join(', ').toUpperCase();
-    const faq1Q = `How do I convert ${inputUpper} to ${outputUpper}?`;
+    const faq1Q = `How do I use ${tool.name} without uploading files?`;
     const faq1A = `${t('toolDetails.step1')} ${t('toolDetails.step3')} ${t('toolDetails.step4')}`;
     const faq2Q = t('home.faq1Q');
     const faq2A = t('home.faq1A');
     const canonicalPermalink = getToolPermalink(tool);
 
     applyRouteSeo({
-      title: `${tool.name} – GOO CONVERT FILE`,
-      description: `Convert ${inputUpper} to ${outputUpper} privately in your browser with ${tool.name}. Verified format validation, instant preview, and direct download.`,
+      title: `${tool.name} – Free Private Client-Side Tool | GOO CONVERT FILE`,
+      description: `Use ${tool.name} (${inputUpper} to ${outputUpper}) privately inside your browser with verified output, zero server upload, and instant download.`,
+      keywords: longTailKeywords,
       canonicalPath: buildLocalizedPath(canonicalPermalink),
       noindex: tool.seo_status === 'noindex' || !isToolEngineActive(tool),
       lang,
+      appCategoryName: 'UtilitiesApplication',
+      howToSteps: [
+        t('toolDetails.step1'),
+        t('toolDetails.step2'),
+        t('toolDetails.step3'),
+        t('toolDetails.step4'),
+      ],
       breadcrumbs: [
         { name: t('seo.breadcrumbHome'), url: buildLocalizedPath('/') },
         { name: t(`categories.${tool.category}`), url: buildLocalizedPath(getCategoryPermalink(tool.category)) },
@@ -217,7 +275,7 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
         { question: faq2Q, answer: faq2A },
       ],
     });
-  }, [tool, lang, t, buildLocalizedPath]);
+  }, [tool, lang, t, buildLocalizedPath, longTailKeywords]);
 
   const textStats = useMemo(() => {
     const chars = textInput.length;
@@ -264,6 +322,17 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
       const target = prev.find((i) => i.id === id);
       if (target?.result?.previewUrl) URL.revokeObjectURL(target.result.previewUrl);
       return prev.filter((i) => i.id !== id);
+    });
+  };
+
+  const moveQueueFile = (index: number, delta: -1 | 1) => {
+    setQueue((prev) => {
+      const nextIdx = index + delta;
+      if (nextIdx < 0 || nextIdx >= prev.length) return prev;
+      const copy = [...prev];
+      const [moved] = copy.splice(index, 1);
+      copy.splice(nextIdx, 0, moved);
+      return copy;
     });
   };
 
@@ -334,6 +403,60 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
     setIsConverting(true);
     const controller = new AbortController();
     abortRef.current = controller;
+
+    // Combine multi-file queue directly for Merge PDFs and Convert Images to PDF
+    if (tool.slug === 'merge-pdf' || tool.slug === 'images-to-pdf') {
+      const primaryItem = queue[0];
+      const extraFiles = queue.slice(1).map((q) => q.file);
+      setQueue((prev) =>
+        prev.map((q) => (q.id === primaryItem.id ? { ...q, status: 'processing', error: undefined } : q))
+      );
+      try {
+        const result = await executeToolConversion(
+          tool,
+          primaryItem.file,
+          { ...settings, extraFiles },
+          (progress) => {
+            setQueue((prev) => prev.map((q) => (q.id === primaryItem.id ? { ...q, progress } : q)));
+          },
+          controller.signal
+        );
+        incrementToolUsage(tool.tool_id);
+        addConversionHistory({
+          toolId: tool.tool_id,
+          toolName: tool.name,
+          toolSlug: tool.slug,
+          inputFilename: `${queue.length} files (${primaryItem.file.name}...)`,
+          outputFilename: result.filename,
+          originalSize: result.originalSize,
+          outputSize: result.outputSize,
+          elapsedMs: result.elapsedMs,
+        });
+        setHistory(getConversionHistory());
+        setQueue((prev) =>
+          prev.map((q) =>
+            q.id === primaryItem.id
+              ? {
+                  ...q,
+                  status: 'done',
+                  result,
+                  customFilename: result.filename,
+                  progress: { stage: 'completed', percent: 100, indeterminate: false },
+                }
+              : { ...q, status: 'done', progress: { stage: 'completed', percent: 100, indeterminate: false } }
+          )
+        );
+      } catch (err) {
+        const message = err instanceof Error ? err.message : t('errors.conversionError');
+        logPlatformError(`tool:${tool.slug}`, message, tool.tool_id);
+        setQueue((prev) =>
+          prev.map((q) => (q.id === primaryItem.id ? { ...q, status: 'error', error: message } : q))
+        );
+      }
+      setIsConverting(false);
+      abortRef.current = null;
+      return;
+    }
 
     for (const item of queue) {
       if (controller.signal.aborted) break;
@@ -483,19 +606,22 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
         </nav>
 
         <div className="flex items-start justify-between gap-4">
-          <div className="space-y-2">
-            <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
-              {tool.name}
-            </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-[#9E9E9E]">
-              {t('toolDetails.input')}: <span className="font-mono font-bold text-[#FF2E93] dark:text-[#FFE600]">{inputUpper}</span>
-              <span aria-hidden="true"> · </span>
-              {t('toolDetails.output')}: <span className="font-mono font-bold text-cyan-600 dark:text-[#00E0FF]">{outputUpper}</span>
-              <span aria-hidden="true"> · </span>
-              {t('toolDetails.maxFileSize')}: <span className="font-mono tabular-nums">{formatFileSize(tool.max_file_size)}</span>
-              <span aria-hidden="true"> · </span>
-              <span className="font-mono">{tool.tool_id}</span>
-            </p>
+          <div className="flex items-start gap-3.5 min-w-0">
+            <ToolSignBadge tool={tool} size="lg" />
+            <div className="space-y-2 min-w-0">
+              <h1 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+                {tool.name}
+              </h1>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-[#9E9E9E]">
+                {t('toolDetails.input')}: <span className="font-mono font-bold text-[#FF2E93] dark:text-[#FFE600]">{inputUpper}</span>
+                <span aria-hidden="true"> · </span>
+                {t('toolDetails.output')}: <span className="font-mono font-bold text-cyan-600 dark:text-[#00E0FF]">{outputUpper}</span>
+                <span aria-hidden="true"> · </span>
+                {t('toolDetails.maxFileSize')}: <span className="font-mono tabular-nums">{formatFileSize(tool.max_file_size)}</span>
+                <span aria-hidden="true"> · </span>
+                <span className="font-mono">{tool.tool_id}</span>
+              </p>
+            </div>
           </div>
 
           <button
@@ -695,6 +821,7 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
                       </div>
                     )}
                   </div>
+                  <MonetagSponsoredCard slot="conversionCompleteDirectLink" conversionHighlight />
                   <MonetagSponsoredCard slot="downloadDirectLink" compact />
                 </div>
               )}
@@ -754,6 +881,19 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
               </button>
             </div>
           )}
+
+          {/* Interactive PDF Studio Controls (Compress, Merge, Split, Sign, Protect, Edit, Shapes, Forms) */}
+          <PdfStudioControls
+            tool={tool}
+            lang={lang}
+            settings={settings}
+            setSettings={setSettings}
+            detectedPageCount={detectedPageCount}
+            acroFormFields={acroFormFields}
+            queuedFiles={queue}
+            onMoveQueueFile={moveQueueFile}
+            onRemoveQueueFile={removeQueueItem}
+          />
 
           {/* Format-Specific Smart Settings */}
           {tool.settings.length > 0 && (
@@ -1079,11 +1219,22 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
               </div>
 
               {completedItems.length > 0 && (
-                <MonetagSponsoredCard slot="downloadDirectLink" compact />
+                <div className="space-y-3">
+                  <MonetagSponsoredCard slot="conversionCompleteDirectLink" conversionHighlight />
+                  <MonetagSponsoredCard slot="downloadDirectLink" compact />
+                </div>
               )}
             </div>
           )}
         </section>
+      )}
+
+      {stickyBannerVisible && (
+        <MonetagSponsoredCard
+          slot="stickyBannerDirectLink"
+          compact
+          onDismiss={() => setStickyBannerVisible(false)}
+        />
       )}
 
       {/* Step-by-Step Guide & Format Info */}
@@ -1164,6 +1315,27 @@ export const ToolWorkspacePage: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
         </div>
       </section>
+
+      {/* Zero-Competition Long-Tail SEO Workflows */}
+      {longTailKeywords.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#121314] p-5 space-y-3">
+          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+            {lang === 'hi'
+              ? `${tool.name} – प्रमुख कार्यप्रवाह और खोज टैग`
+              : `${tool.name} – Verified Workflows & Long-Tail Use Cases`}
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {longTailKeywords.map((kw) => (
+              <span
+                key={kw}
+                className="rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#090A0A] px-3 py-1.5 text-xs text-slate-700 dark:text-slate-300"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Local History */}
       {history.length > 0 && (

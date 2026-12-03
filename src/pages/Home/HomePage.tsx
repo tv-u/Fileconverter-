@@ -699,6 +699,65 @@ export const HomePage: React.FC = () => {
       </section>
 
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 space-y-20 py-14">
+        {/* COMPLETE 21-TOOL PDF & DOCUMENT POWER SUITE (EVERY SCREENSHOT TOOL ACTIVE WITH ITS OWN SIGN) */}
+        <section className="space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#FF2E93] dark:text-[#FFE600]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{isHi ? '21 शक्तिशाली PDF और दस्तावेज़ टूल' : '21 REAL CLIENT-SIDE PDF & DOCUMENT TOOLS'}</span>
+              </div>
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                {isHi ? 'सम्पूर्ण PDF पावर सूट (100% असली और मुफ़्त)' : 'Complete PDF & Document Power Suite'}
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => navigate('/converters/document/')}
+              className="btn-pink-yellow rounded-xl px-5 py-2.5 text-xs font-bold whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer"
+            >
+              {isHi ? 'सभी PDF टूल देखें' : 'Explore Document Suite'}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              'compress-pdf',
+              'pdf-to-docx',
+              'merge-pdf',
+              'pdf-to-pptx',
+              'pdf-to-xlsx',
+              'docx-to-pdf',
+              'pptx-to-pdf',
+              'xlsx-to-pdf',
+              'edit-pdf',
+              'images-to-pdf',
+              'pdf-to-jpg',
+              'pdf-to-png',
+              'split-pdf',
+              'sign-pdf',
+              'rotate-pdf',
+              'extract-pdf',
+              'freehand-drawing-pdf',
+              'add-shapes-arrows-pdf',
+              'add-images-pdf',
+              'protect-pdf',
+              'official-forms-pdf',
+            ]
+              .map((s) => resolveToolBySlug(s))
+              .filter((item): item is ToolRecord => Boolean(item))
+              .map((tool) => (
+                <ToolCard
+                  key={tool.tool_id}
+                  tool={tool}
+                  isFavorite={favorites.includes(tool.tool_id)}
+                  onToggleFavorite={handleToggleFav}
+                />
+              ))}
+          </div>
+        </section>
+
         {/* VERIFIED CONVERTER DISCOVERY TABS (SCREENSHOT-STYLE MULTI-COLOR CARDS) */}
         <section className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -1181,6 +1240,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <MonetagSponsoredCard slot="firstClickDirectLink" />
+          <MonetagSponsoredCard slot="stickyBannerDirectLink" compact />
         </section>
       </div>
     </main>

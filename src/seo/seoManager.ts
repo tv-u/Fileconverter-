@@ -5,10 +5,13 @@ export interface SeoPayload {
   title: string;
   description: string;
   canonicalPath: string;
+  keywords?: string[];
   noindex?: boolean;
   lang: string;
   breadcrumbs?: { name: string; url: string }[];
   faqs?: { question: string; answer: string }[];
+  howToSteps?: string[];
+  appCategoryName?: string;
 }
 
 function setMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
@@ -28,6 +31,9 @@ export function applyRouteSeo(payload: SeoPayload): void {
 
   document.title = payload.title;
   setMeta('meta[name="description"]', 'name', 'description', payload.description);
+  if (payload.keywords && payload.keywords.length > 0) {
+    setMeta('meta[name="keywords"]', 'name', 'keywords', payload.keywords.join(', '));
+  }
   setMeta('meta[property="og:title"]', 'property', 'og:title', payload.title);
   setMeta('meta[property="og:description"]', 'property', 'og:description', payload.description);
   setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
@@ -60,14 +66,49 @@ export function applyRouteSeo(payload: SeoPayload): void {
     document.head.appendChild(link);
   }
 
-  // Dynamic Breadcrumb + FAQ JSON-LD
+  // Dynamic Breadcrumb, FAQ, HowTo & SoftwareApplication JSON-LD
   document.querySelectorAll('script[data-seo-ld="dynamic"]').forEach((el) => el.remove());
 
-  if (payload.breadcrumbs && payload.breadcrumbs.length > 0) {
+  const injectLd = (obj: Record<string, unknown>) => {
     const ld = document.createElement('script');
     ld.type = 'application/ld+json';
     ld.setAttribute('data-seo-ld', 'dynamic');
-    ld.textContent = JSON.stringify({
+    ld.textContent = JSON.stringify(obj);
+    document.head.appendChild(ld);
+  };
+
+  if (payload.appCategoryName) {
+    injectLd({
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: payload.title,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Any (Browser-Native)',
+      url: canonicalUrl,
+      inLanguage: payload.lang,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
+    });
+  }
+
+  if (payload.howToSteps && payload.howToSteps.length > 0) {
+    injectLd({
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: payload.title,
+      step: payload.howToSteps.map((txt, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        text: txt,
+      })),
+    });
+  }
+
+  if (payload.breadcrumbs && payload.breadcrumbs.length > 0) {
+    injectLd({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: payload.breadcrumbs.map((b, idx) => ({
@@ -77,14 +118,10 @@ export function applyRouteSeo(payload: SeoPayload): void {
         item: `${origin}${b.url}`,
       })),
     });
-    document.head.appendChild(ld);
   }
 
   if (payload.faqs && payload.faqs.length > 0) {
-    const faqLd = document.createElement('script');
-    faqLd.type = 'application/ld+json';
-    faqLd.setAttribute('data-seo-ld', 'dynamic');
-    faqLd.textContent = JSON.stringify({
+    injectLd({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       mainEntity: payload.faqs.map((f) => ({
@@ -96,7 +133,6 @@ export function applyRouteSeo(payload: SeoPayload): void {
         },
       })),
     });
-    document.head.appendChild(faqLd);
   }
 }
 

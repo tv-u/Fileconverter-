@@ -6,12 +6,14 @@ import { getCategoriesWithLiveCounts, getCategoryPermalink, getToolPermalink } f
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 const FEATURED_CONVERTER_LINKS = [
+  { label: 'Compress PDF', slug: 'compress-pdf', badge: 'PDF Suite' },
+  { label: 'Merge PDFs', slug: 'merge-pdf', badge: 'PDF Suite' },
+  { label: 'PDF to Word', slug: 'pdf-to-docx', badge: 'Document' },
+  { label: 'Edit PDF Online', slug: 'edit-pdf', badge: 'PDF Suite' },
+  { label: 'Protect PDF', slug: 'protect-pdf', badge: 'Security' },
+  { label: 'Sign PDF', slug: 'sign-pdf', badge: 'PDF Suite' },
   { label: 'TXT to PDF', slug: 'txt-to-pdf', badge: 'Text + File' },
-  { label: 'PDF to DOCX', slug: 'pdf-to-docx', badge: 'Document' },
   { label: 'JSON to CSV', slug: 'json-to-csv', badge: 'Text + File' },
-  { label: 'JPG to PNG', slug: 'jpg-to-png', badge: 'Image' },
-  { label: 'SRT to VTT', slug: 'srt-to-vtt', badge: 'Text + File' },
-  { label: 'ZIP to TAR', slug: 'zip-to-tar', badge: 'Archive' },
 ];
 
 export const Header: React.FC = () => {

@@ -1,4 +1,7 @@
+import fs from 'node:fs';
 import { defineConfig } from '@playwright/test';
+
+const systemShell = '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell';
 
 export default defineConfig({
   testDir: './e2e',
@@ -6,6 +9,7 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4173',
     trace: 'on-first-retry',
+    ...(fs.existsSync(systemShell) ? { launchOptions: { executablePath: systemShell } } : {}),
   },
   webServer: {
     command: 'npx vite preview --port 4173 --host 127.0.0.1',

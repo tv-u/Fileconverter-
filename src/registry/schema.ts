@@ -25,6 +25,7 @@ export type EngineId =
   | 'archive-zip'
   | 'image-canvas'
   | 'pdf-renderer'
+  | 'pdf-suite'
   | 'document-core'
   | 'ebook-zip'
   | 'font-opentype'
@@ -65,6 +66,7 @@ export interface ToolRecord {
   test_status: TestStatus;
   seo_status: SeoStatus;
   aliases: string[];
+  long_tail_keywords?: string[];
   popular?: boolean;
   featured?: boolean;
   added_order: number;

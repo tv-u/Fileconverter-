@@ -1,9 +1,10 @@
 import React from 'react';
-import { ArrowRight, Star, Zap } from 'lucide-react';
+import { ArrowRight, Star } from 'lucide-react';
 import { useRouter } from '../app/RouterContext';
 import { useI18n } from '../i18n/I18nContext';
 import type { ToolRecord } from '../registry/schema';
 import { getToolPermalink, isToolPublished } from '../services/registryService';
+import { ToolSignBadge } from './ToolSignBadge';
 
 interface ToolCardProps {
   tool: ToolRecord;
@@ -13,8 +14,6 @@ interface ToolCardProps {
 
 interface CardColorTheme {
   borderHover: string;
-  iconBg: string;
-  iconText: string;
   pillBg: string;
   pillText: string;
   titleColor: string;
@@ -25,8 +24,6 @@ interface CardColorTheme {
 const CARD_COLOR_THEMES: CardColorTheme[] = [
   {
     borderHover: 'hover:border-[#FF2E93]/70',
-    iconBg: 'bg-[#FF2E93]/15 border-[#FF2E93]/35',
-    iconText: 'text-[#FF2E93]',
     pillBg: 'bg-[#FF2E93]/15 border-[#FF2E93]/35',
     pillText: 'text-[#FF5EB0] dark:text-[#FF74BC]',
     titleColor: 'text-[#FF2E93] dark:text-[#FF5EB0]',
@@ -34,8 +31,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#FFE600]/70',
-    iconBg: 'bg-[#FFE600]/15 border-[#FFE600]/35',
-    iconText: 'text-amber-600 dark:text-[#FFE600]',
     pillBg: 'bg-[#FFE600]/15 border-[#FFE600]/35',
     pillText: 'text-amber-700 dark:text-[#FFE600]',
     titleColor: 'text-amber-600 dark:text-[#FFE600]',
@@ -43,8 +38,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#00E0FF]/70',
-    iconBg: 'bg-[#00E0FF]/15 border-[#00E0FF]/35',
-    iconText: 'text-cyan-600 dark:text-[#00E0FF]',
     pillBg: 'bg-[#00E0FF]/15 border-[#00E0FF]/35',
     pillText: 'text-cyan-700 dark:text-[#38BDF8]',
     titleColor: 'text-cyan-600 dark:text-[#22D3EE]',
@@ -52,8 +45,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#54FF5B]/70',
-    iconBg: 'bg-[#54FF5B]/15 border-[#54FF5B]/35',
-    iconText: 'text-emerald-600 dark:text-[#54FF5B]',
     pillBg: 'bg-[#54FF5B]/15 border-[#54FF5B]/35',
     pillText: 'text-emerald-700 dark:text-[#54FF5B]',
     titleColor: 'text-emerald-600 dark:text-[#54FF5B]',
@@ -61,8 +52,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#A855F7]/70',
-    iconBg: 'bg-[#A855F7]/15 border-[#A855F7]/35',
-    iconText: 'text-purple-600 dark:text-[#C084FC]',
     pillBg: 'bg-[#A855F7]/15 border-[#A855F7]/35',
     pillText: 'text-purple-700 dark:text-[#D8B4FE]',
     titleColor: 'text-purple-600 dark:text-[#C084FC]',
@@ -70,8 +59,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#FF5E3A]/70',
-    iconBg: 'bg-[#FF5E3A]/15 border-[#FF5E3A]/35',
-    iconText: 'text-orange-600 dark:text-[#FF7A59]',
     pillBg: 'bg-[#FF5E3A]/15 border-[#FF5E3A]/35',
     pillText: 'text-orange-700 dark:text-[#FF9E80]',
     titleColor: 'text-orange-600 dark:text-[#FF7A59]',
@@ -79,8 +66,6 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#2DD4BF]/70',
-    iconBg: 'bg-[#2DD4BF]/15 border-[#2DD4BF]/35',
-    iconText: 'text-teal-600 dark:text-[#2DD4BF]',
     pillBg: 'bg-[#2DD4BF]/15 border-[#2DD4BF]/35',
     pillText: 'text-teal-700 dark:text-[#5EEAD4]',
     titleColor: 'text-teal-600 dark:text-[#2DD4BF]',
@@ -88,14 +73,67 @@ const CARD_COLOR_THEMES: CardColorTheme[] = [
   },
   {
     borderHover: 'hover:border-[#FF2E93]/70',
-    iconBg: 'bg-gradient-to-br from-[#FF2E93]/20 to-[#FFE600]/20 border-[#FFE600]/40',
-    iconText: 'text-[#FF2E93] dark:text-[#FFE600]',
     pillBg: 'bg-[#FF2E93]/15 border-[#FFE600]/35',
     pillText: 'text-pink-700 dark:text-[#FFE600]',
     titleColor: 'text-[#FF2E93] dark:text-[#FFE600]',
     btnClass: 'btn-pink-yellow',
   },
 ];
+
+const PDF_SUITE_DESCRIPTIONS: Record<string, { en: string; hi: string }> = {
+  'compress-pdf': {
+    en: 'Reduce PDF file size cleanly in your browser without sacrificing readable clarity.',
+    hi: 'गुणवत्ता खोए बिना सीधे ब्राउज़र में PDF फ़ाइल का आकार छोटा करें।',
+  },
+  'merge-pdf': {
+    en: 'Combine several PDF files into one ordered multi-page document locally.',
+    hi: 'कई PDF फ़ाइलों को क्रम में जोड़कर एक ही दस्तावेज़ बनाएँ।',
+  },
+  'split-pdf': {
+    en: 'Divide a large PDF into individual page files (ZIP) or a selected range.',
+    hi: 'बड़ी PDF को अलग-अलग पेजों (ZIP) या कस्टम पेज रेंज में विभाजित करें।',
+  },
+  'edit-pdf': {
+    en: 'Add custom text boxes, annotations, and vector markups directly on PDF pages.',
+    hi: 'PDF पेजों पर सीधे टेक्स्ट, एनोटेशन और वेक्टर मार्कअप जोड़ें।',
+  },
+  'images-to-pdf': {
+    en: 'Convert multiple JPG, PNG, WEBP, GIF, or BMP photos into one clean A4/Letter PDF.',
+    hi: 'JPG, PNG, WEBP या BMP तस्वीरों को एक साफ़ PDF दस्तावेज़ में बदलें।',
+  },
+  'sign-pdf': {
+    en: 'Draw your handwritten digital signature on canvas and embed it straight into PDF.',
+    hi: 'कैनवास पर डिजिटल हस्ताक्षर बनाकर सीधे PDF दस्तावेज़ में लगाएँ।',
+  },
+  'rotate-pdf': {
+    en: 'Permanently rotate all or selected PDF pages by 90°, 180°, or 270°.',
+    hi: 'PDF के सभी या चुने हुए पेजों को 90°, 180° या 270° घुमाएँ।',
+  },
+  'extract-pdf': {
+    en: 'Extract only the exact PDF pages you need into a new standalone PDF file.',
+    hi: 'PDF में से केवल ज़रूरी पेज निकालकर नई PDF फ़ाइल बनाएँ।',
+  },
+  'freehand-drawing-pdf': {
+    en: 'Sketch, write, or highlight freely with pen strokes directly over PDF pages.',
+    hi: 'PDF पेजों पर सीधे फ्रीहैंड पेन से स्केच या नोट्स बनाएँ।',
+  },
+  'add-shapes-arrows-pdf': {
+    en: 'Draw crisp rectangles, circles, lines, and directional arrows on PDF files.',
+    hi: 'PDF फ़ाइलों पर रंगीन आकार, बॉक्स, वृत्त और तीर (Arrows) बनाएँ।',
+  },
+  'add-images-pdf': {
+    en: 'Insert logos, stamps, or photos from your device directly onto any PDF page.',
+    hi: 'अपने डिवाइस से लोगो, मुहर या फोटो सीधे किसी भी PDF पेज पर लगाएँ।',
+  },
+  'protect-pdf': {
+    en: 'Lock confidential PDF documents with RC4-128 password protection locally.',
+    hi: 'गोपनीय PDF को पासवर्ड सुरक्षा (RC4-128 एन्क्रिप्शन) से लॉक करें।',
+  },
+  'official-forms-pdf': {
+    en: 'Fill interactive PDF AcroForm fields or generate ready official application sheets.',
+    hi: 'आधिकारिक फ़ॉर्म फ़ील्ड भरें या तैयार सरकारी/व्यावसायिक आवेदन पत्र PDF बनाएँ।',
+  },
+};
 
 export const ToolCard: React.FC<ToolCardProps> = ({ tool, isFavorite, onToggleFavorite }) => {
   const { t, lang } = useI18n();
@@ -109,23 +147,23 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, isFavorite, onToggleFa
   const shortTitle = tool.name.replace(/ Converter$/i, '');
   const formattedIndex = `#${String(tool.number).padStart(3, '0')}`;
 
-  const summaryText =
-    lang === 'hi'
-      ? `सीधे अपने ब्राउज़र में ${srcFmt} को ${dstFmt} फ़ॉर्मेट में तेज़, निजी और बिना सर्वर अपलोड के कन्वर्ट करें।`
-      : `Client-side ${srcFmt} to ${dstFmt} conversion with instant browser processing, zero upload delay, and verified output.`;
+  const customDesc = PDF_SUITE_DESCRIPTIONS[tool.slug];
+  const summaryText = customDesc
+    ? lang === 'hi'
+      ? customDesc.hi
+      : customDesc.en
+    : lang === 'hi'
+    ? `सीधे अपने ब्राउज़र में ${srcFmt} को ${dstFmt} फ़ॉर्मेट में तेज़, निजी और बिना सर्वर अपलोड के कन्वर्ट करें।`
+    : `Client-side ${srcFmt} to ${dstFmt} conversion with instant browser processing, zero upload delay, and verified output.`;
 
   return (
     <article
       className={`group rounded-2xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#121314] p-5 flex flex-col justify-between gap-4 shadow-sm hover:shadow-xl transition-all ${theme.borderHover}`}
     >
-      {/* Top Row: Lightning Icon + Category Tag + #Number + Non-Overlapping Favorite Star */}
+      {/* Top Row: Distinct Custom Tool Sign + Category Pill + #Number + Star */}
       <div className="flex items-center justify-between gap-2 min-w-0">
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border shrink-0 ${theme.iconBg} ${theme.iconText}`}
-          >
-            <Zap className="w-4 h-4" />
-          </span>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <ToolSignBadge tool={tool} size="md" />
           <span
             className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider truncate ${theme.pillBg} ${theme.pillText}`}
           >
@@ -151,7 +189,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool, isFavorite, onToggleFa
       </div>
 
       {/* Main Title + 2-Line Description */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <a
           href={buildLocalizedPath(permalink)}
           onClick={(e) => {

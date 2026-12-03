@@ -90,6 +90,11 @@ export async function executeToolConversion(
       result = await runDocumentEngine(ctx);
       break;
     }
+    case 'pdf-suite': {
+      const { runPdfSuiteEngine } = await import('./pdfSuiteEngine');
+      result = await runPdfSuiteEngine(ctx);
+      break;
+    }
     case 'ebook-zip': {
       const { runEbookEngine } = await import('./ebookEngine');
       result = await runEbookEngine(ctx);
@@ -114,16 +119,18 @@ export async function executeToolConversion(
       throw new Error(`No browser engine mapped for ${tool.engine}`);
   }
 
+  const actualOutFormat =
+    result.filename.split('.').pop()?.toLowerCase() || targetFormat;
   onProgress({
     stage: 'verifying',
     indeterminate: true,
     bytesProcessed: result.outputSize,
     totalBytes: result.outputSize,
-    detail: `Verifying ${targetFormat.toUpperCase()} output signature...`,
+    detail: `Verifying ${actualOutFormat.toUpperCase()} output signature...`,
   });
-  const verified = await verifyOutputBlob(result.blob, targetFormat);
+  const verified = await verifyOutputBlob(result.blob, actualOutFormat);
   if (!verified) {
-    throw new Error(`Output verification failed for ${targetFormat.toUpperCase()} header.`);
+    throw new Error(`Output verification failed for ${actualOutFormat.toUpperCase()} header.`);
   }
 
   onProgress({
